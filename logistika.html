@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Logistika va Tral Xizmatlari - VOLVO RENT & Spetstexnika.bor</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="assets/css/custom.css"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed-dim": "#ffba35",
+                        "on-primary-container": "#6b4900",
+                        "primary": "#7e5700",
+                        "on-surface": "#1a1c1c",
+                        "surface": "#f9f9f9",
+                        "secondary": "#1a1a1a",
+                        "background": "#f9f9f9",
+                        "error": "#ba1a1a",
+                        "primary-container": "#ffb400",
+                        "surface-container": "#eeeeee",
+                        "surface-container-high": "#e8e8e8",
+                        "on-surface-variant": "#514532",
+                        "outline": "#847560",
+                        "outline-variant": "#d6c4ac"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter", "sans-serif"],
+                        "spec-label": ["JetBrains Mono", "monospace"],
+                        "headline-lg": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container flex flex-col min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-surface docked full-width top-0 border-b-2 border-primary-container sticky z-50 shadow-sm">
+        <div class="flex justify-between items-center w-full px-4 md:px-16 py-4 max-w-7xl mx-auto">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="assets/images/logo.png" alt="Volvo Rent Logo" class="h-10 w-auto object-contain" onerror="this.src='assets/images/spetstexnika_logo.png'">
+                <div class="flex flex-col">
+                    <span class="text-xl font-extrabold tracking-tighter text-on-surface uppercase">VOLVO RENT</span>
+                    <span class="text-[10px] font-mono-spec text-primary font-bold tracking-widest uppercase">Spetstexnika.bor</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 font-semibold text-sm uppercase tracking-wide">
+                <a href="index.html" class="text-on-surface-variant hover:text-primary transition-colors">Bosh Sahifa</a>
+                <a href="katalog.html" class="text-on-surface-variant hover:text-primary transition-colors">Katalog & Kalkulyator</a>
+                <a href="logistika.html" class="text-primary border-b-2 border-primary pb-1">Logistika (Tral)</a>
+                <a href="biz-haqimizda.html" class="text-on-surface-variant hover:text-primary transition-colors">Biz Haqimizda</a>
+                <a href="design-system.html" class="text-on-surface-variant hover:text-primary transition-colors text-xs opacity-75">Design System</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <div class="relative group hidden md:block">
+                    <button class="flex items-center gap-1 p-2 border border-outline-variant rounded bg-surface font-mono-spec text-xs font-bold">
+                        <span class="material-symbols-outlined text-sm">language</span>
+                        <span class="lang-btn-text">UZ</span>
+                    </button>
+                    <div class="absolute right-0 top-full hidden group-hover:block bg-white border border-outline-variant shadow-lg rounded py-1 z-50 min-w-[80px]">
+                        <button onclick="setLanguage('UZ')" class="w-full text-left px-3 py-1 text-xs hover:bg-primary-container font-mono-spec font-bold">UZ</button>
+                        <button onclick="setLanguage('RU')" class="w-full text-left px-3 py-1 text-xs hover:bg-primary-container font-mono-spec font-bold">RU</button>
+                        <button onclick="setLanguage('EN')" class="w-full text-left px-3 py-1 text-xs hover:bg-primary-container font-mono-spec font-bold">EN</button>
+                    </div>
+                </div>
+
+                <a href="#tral-order-section" class="bg-primary-container text-[#1a1a1a] font-bold uppercase px-5 py-2.5 rounded hover:bg-primary-fixed-dim transition-all hard-shadow-dark text-xs tracking-wider">
+                    Tral Buyurtma Qilish
+                </a>
+
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-on-surface">
+                    <span class="material-symbols-outlined text-2xl">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-drawer" class="hidden md:hidden border-t border-outline-variant bg-surface px-4 py-4 space-y-3 font-semibold text-sm">
+            <a href="index.html" class="block text-on-surface-variant">Bosh Sahifa</a>
+            <a href="katalog.html" class="block text-on-surface-variant">Katalog & Kalkulyator</a>
+            <a href="logistika.html" class="block text-primary">Logistika (Tral)</a>
+            <a href="biz-haqimizda.html" class="block text-on-surface-variant">Biz Haqimizda</a>
+            <a href="design-system.html" class="block text-on-surface-variant text-xs opacity-75">Design System</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative w-full min-h-[500px] flex items-center bg-[#1A1A1A] text-white overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="assets/images/trailer_excavator.png" alt="Lowbed Heavy Transport Trailer" class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#1A1A1A] via-[#1A1A1A]/80 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-16 py-16">
+            <div class="max-w-3xl space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary-container text-[#1a1a1a] font-mono-spec text-xs font-bold uppercase rounded">
+                    <span class="material-symbols-outlined text-sm">local_shipping</span> Og'ir Yuk & Lowbed Trallar
+                </div>
+                <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold uppercase leading-tight">
+                    Gabaritsiz va Og'ir Texnikalarni Ishonchli Tashish
+                </h1>
+                <p class="text-surface-container-high text-base md:text-lg">
+                    Ekskavatorlar, buldozerlar va maxsus texnikalarni O'zbekiston bo'ylab xavfsiz va o'z vaqtida yetkazib berish. Maxsus Lowbed tral xizmatlari va to'liq logistika yechimlari.
+                </p>
+                <div class="pt-2">
+                    <a href="#tral-order-section" class="bg-primary-container text-[#1a1a1a] font-bold uppercase px-8 py-4 rounded hover:bg-primary-fixed-dim transition-all hard-shadow-yellow text-sm tracking-wider inline-flex items-center gap-2">
+                        Tral Buyurtma Qilish <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transportation Rules Bento Grid -->
+    <section class="py-16 max-w-7xl mx-auto px-4 md:px-16 w-full space-y-12">
+        <div>
+            <span class="font-mono-spec text-primary text-xs font-bold uppercase tracking-widest block mb-1">Standartlar</span>
+            <h2 class="text-3xl font-extrabold text-on-surface uppercase">Texnika Tashish Qoidalari & Shartlari</h2>
+            <p class="text-on-surface-variant text-sm mt-2 max-w-3xl">
+                Turli xil texnikalar uchun maxsus talablar va standartlar. Har bir texnika turi o'zining gabariti va og'irligiga qarab alohida Lowbed tral platformasini talab qiladi.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Bento 1: Heavy Crawlers -->
+            <div class="md:col-span-2 bg-surface-container-lowest border border-outline-variant p-8 rounded-lg hard-shadow-hover space-y-6">
+                <div class="w-12 h-12 bg-primary-container text-[#1a1a1a] rounded flex items-center justify-center font-bold">
+                    <span class="material-symbols-outlined">downloading</span>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-on-surface mb-2">Gusenitsali Ekskavatorlar (20t - 50t)</h3>
+                    <p class="text-on-surface-variant text-sm leading-relaxed">
+                        Standart Lowbed trallar orqali tashiladi. Paqir yerga tiralgan holda, aylanma platforma (povorot) qulflangan bo'lishi shart. Gusenitsalar po'lat zanjirli tortqichlar va yog'och to'sinlar bilan mahkamlanadi.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono-spec text-xs pt-4 border-t border-outline-variant">
+                    <div class="flex items-center gap-2 text-on-surface"><span class="text-primary font-bold">✓</span> Tral Turi: Lowboy (Past Ramali Platforma)</div>
+                    <div class="flex items-center gap-2 text-on-surface"><span class="text-primary font-bold">✓</span> Mahkamlash: Zanjirli tortqichlar (min 4-6 ta)</div>
+                </div>
+            </div>
+
+            <!-- Bento 2: Wheeled Equipment -->
+            <div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-lg hard-shadow-hover flex flex-col justify-between space-y-4">
+                <div>
+                    <span class="font-mono-spec text-xs text-primary font-bold uppercase block mb-1">G'ildirakli Texnika</span>
+                    <h3 class="text-xl font-bold text-on-surface mb-2">G'ildirakli Ekskavatorlar</h3>
+                    <p class="text-on-surface-variant text-sm">
+                        Shinalar bosimi tekshiriladi, pnevmo-tormoz tizimi bloklanadi. 15 km gacha bo'lgan masofaga mustaqil harakatlanishi mumkin.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-outline-variant font-mono-spec text-xs text-primary font-bold">
+                    Maks Og'irlik: 25 Tonna
+                </div>
+            </div>
+
+            <!-- Bento 3: Mini Equipment -->
+            <div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-lg hard-shadow-hover flex flex-col justify-between space-y-4">
+                <div>
+                    <span class="font-mono-spec text-xs text-primary font-bold uppercase block mb-1">Ixcham Texnika</span>
+                    <h3 class="text-xl font-bold text-on-surface mb-2">Mini-Ekskavatorlar</h3>
+                    <p class="text-on-surface-variant text-sm">
+                        Kichik evakuatorlar yoki kam tonnajli platformalarda tashiladi. Bir nechta mini texnikani bitta reysda tashish imkoniyati.
+                    </p>
+                </div>
+                <div class="pt-4 border-t border-outline-variant font-mono-spec text-xs text-primary font-bold">
+                    Maks Og'irlik: 10 Tonna
+                </div>
+            </div>
+
+            <!-- Bento 4: Oversize Load Alert -->
+            <div class="md:col-span-2 bg-[#1A1A1A] text-white p-8 rounded-lg border-2 border-primary-container hard-shadow-yellow flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-14 h-14 bg-red-600 text-white rounded flex items-center justify-center font-bold flex-shrink-0">
+                        <span class="material-symbols-outlined text-2xl">warning</span>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold uppercase text-white mb-1">Oversize Load / Gabaritsiz Yuk</h3>
+                        <p class="text-surface-container-high text-sm">
+                            Og'irligi 40 tonnadan, eni 2.5 metrdan oshadigan texnikalar uchun maxsus davlat ruxsatnomasi va GAI kuzatuvi talab etiladi. Biz barcha ruxsatnomalarni o'z zimmamizga olamiz!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Logistics Order Form -->
+    <section id="tral-order-section" class="py-16 max-w-7xl mx-auto px-4 md:px-16 w-full">
+        <div class="bg-surface-container-lowest border-2 border-primary-container rounded-lg p-8 md:p-12 hard-shadow-dark">
+            <div class="max-w-3xl mx-auto text-center space-y-4 mb-8">
+                <span class="font-mono-spec text-primary text-xs font-bold uppercase tracking-widest">Buyurtma Qilish</span>
+                <h2 class="text-3xl font-extrabold text-on-surface uppercase">Tral / Og'ir Yuk Tashish So'rovi</h2>
+                <p class="text-on-surface-variant text-sm">Formani to'ldiring, dispetcherimiz tez orada siz bilan bog'lanib, eng maqbul marshrut va tral narxini tasdiqlaydi.</p>
+            </div>
+
+            <form onsubmit="submitLogisticsBooking(event)" class="max-w-3xl mx-auto space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-mono-spec text-on-surface-variant mb-1 font-bold uppercase">Jo'nash Nuqtasi (Qayerdan)</label>
+                        <select id="log-from" class="w-full border border-outline-variant rounded p-3 text-sm bg-surface font-body-md">
+                            <option value="Toshkent shahri / viloyati">Toshkent shahri / viloyati</option>
+                            <option value="Samarqand viloyati">Samarqand viloyati</option>
+                            <option value="Buxoro viloyati">Buxoro viloyati</option>
+                            <option value="Farg'ona viloyati">Farg'ona viloyati</option>
+                            <option value="Namangan viloyati">Namangan viloyati</option>
+                            <option value="Andijon viloyati">Andijon viloyati</option>
+                            <option value="Navoiy viloyati">Navoiy viloyati</option>
+                            <option value="Qashqadaryo viloyati">Qashqadaryo viloyati</option>
+                            <option value="Surxondaryo viloyati">Surxondaryo viloyati</option>
+                            <option value="Xorazm viloyati">Xorazm viloyati</option>
+                            <option value="Qoraqalpog'iston">Qoraqalpog'iston</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono-spec text-on-surface-variant mb-1 font-bold uppercase">Yetkazish Nuqtasi (Qayerga)</label>
+                        <select id="log-to" class="w-full border border-outline-variant rounded p-3 text-sm bg-surface font-body-md">
+                            <option value="Samarqand viloyati">Samarqand viloyati</option>
+                            <option value="Toshkent shahri / viloyati">Toshkent shahri / viloyati</option>
+                            <option value="Buxoro viloyati">Buxoro viloyati</option>
+                            <option value="Navoiy viloyati (Kanyerlar)">Navoiy viloyati (Kanyerlar)</option>
+                            <option value="Qashqadaryo viloyati">Qashqadaryo viloyati</option>
+                            <option value="Surxondaryo viloyati">Surxondaryo viloyati</option>
+                            <option value="Farg'ona vodiysi">Farg'ona vodiysi</option>
+                            <option value="Xorazm / Nukus">Xorazm / Nukus</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-mono-spec text-on-surface-variant mb-1 font-bold uppercase">Texnika Turi & Modeli</label>
+                        <input type="text" id="log-equipment" required placeholder="Masalan: Volvo EC210 Gusenitsali" class="w-full border border-outline-variant rounded p-3 text-sm bg-surface">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono-spec text-on-surface-variant mb-1 font-bold uppercase">Taxminiy Og'irligi (Tonna)</label>
+                        <select id="log-weight" class="w-full border border-outline-variant rounded p-3 text-sm bg-surface font-mono-spec">
+                            <option value="6t - 15t">6 Tonna - 15 Tonna (Kichik Tral)</option>
+                            <option value="16t - 25t" selected>16 Tonna - 25 Tonna (Standart Lowbed)</option>
+                            <option value="26t - 40t">26 Tonna - 40 Tonna (Og'ir Lowbed)</option>
+                            <option value="40t+">40 Tonnadan yuqori (Gabaritsiz Oversize)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-mono-spec text-on-surface-variant mb-1 font-bold uppercase">Ismingiz / Kompaniya</label>
+                        <input type="text" id="log-name" required placeholder="Masalan: Alisher Vohidov" class="w-full border border-outline-variant rounded p-3 text-sm bg-surface">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono-spec text-on-surface-variant mb-1 font-bold uppercase">Telefon Raqamingiz *</label>
+                        <input type="tel" id="log-phone" required placeholder="+998 90 123 45 67" class="w-full border border-outline-variant rounded p-3 text-sm bg-surface font-mono-spec">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-primary-container text-[#1a1a1a] font-bold uppercase py-4 rounded hover:bg-primary-fixed-dim transition-all hard-shadow-dark flex items-center justify-center gap-2 text-sm tracking-wider">
+                    <span class="material-symbols-outlined">local_shipping</span> Tral Buyurtmasini Yuborish (Telegram Bot)
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1A1A1A] text-white border-t border-[#333333] mt-auto">
+        <div class="max-w-7xl mx-auto px-4 md:px-16 py-12 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+            <div class="space-y-4">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl font-extrabold uppercase text-white">VOLVO RENT</span>
+                </div>
+                <p class="text-surface-container-high text-xs leading-relaxed">
+                    O'zbekiston bo'ylab og'ir yuk va gabaritsiz maxsus texnikalarni Lowbed trallarda tashish platformasi.
+                </p>
+                <div class="text-xs font-mono-spec text-primary-container">
+                    Powered by Spetstexnika.bor
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold text-white uppercase mb-3 font-mono-spec text-xs text-primary-container">Sahifalar</h4>
+                <ul class="space-y-2 text-surface-container-high text-xs font-medium">
+                    <li><a href="index.html" class="hover:text-primary-container">Bosh Sahifa</a></li>
+                    <li><a href="katalog.html" class="hover:text-primary-container">Katalog & Kalkulyator</a></li>
+                    <li><a href="logistika.html" class="hover:text-primary-container">Logistika (Tral)</a></li>
+                    <li><a href="biz-haqimizda.html" class="hover:text-primary-container">Biz Haqimizda</a></li>
+                    <li><a href="design-system.html" class="hover:text-primary-container">Design System</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white uppercase mb-3 font-mono-spec text-xs text-primary-container">Logistika</h4>
+                <ul class="space-y-2 text-surface-container-high text-xs font-medium">
+                    <li>Lowbed Platformalar</li>
+                    <li>Oversize Gabaritsiz Yuklar</li>
+                    <li>GAI Kuzatuvi Ruxsatnomalari</li>
+                    <li>Shaharlararo Tashuvlar</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white uppercase mb-3 font-mono-spec text-xs text-primary-container">Aloqa</h4>
+                <ul class="space-y-2 text-surface-container-high text-xs font-mono-spec">
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-container text-sm">call</span> +998 90 123 45 67</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-container text-sm">send</span> Telegram: @spetstexnika_bot</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/10 text-center py-4 text-xs text-surface-container-high font-mono-spec">
+            © 2026 Volvo Rent & Spetstexnika.bor. Barcha huquqlar himoyalangan.
+        </div>
+    </footer>
+
+    <script src="assets/js/calculator.js"></script>
+    <script src="assets/js/telegram-bot.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

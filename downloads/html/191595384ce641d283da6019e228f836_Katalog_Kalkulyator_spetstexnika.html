@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="light" lang="uz"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>spetstexnika.bor - Catalog &amp; Calculator</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config injected from Style Guidance -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eeeeee",
+                        "surface-tint": "#7e5700",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#ffdeac",
+                        "surface-bright": "#f9f9f9",
+                        "error-container": "#ffdad6",
+                        "secondary": "#5f5e5e",
+                        "on-primary-fixed-variant": "#5f4100",
+                        "outline": "#847560",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "inverse-surface": "#2f3131",
+                        "surface-container-high": "#e8e8e8",
+                        "inverse-primary": "#ffba35",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-tertiary-container": "#505050",
+                        "secondary-container": "#e2dfde",
+                        "inverse-on-surface": "#f1f1f1",
+                        "outline-variant": "#d6c4ac",
+                        "primary": "#7e5700",
+                        "tertiary": "#5f5e5e",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#514532",
+                        "on-primary-container": "#6b4900",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#e5e2e1",
+                        "primary-container": "#ffb400",
+                        "on-primary-fixed": "#281900",
+                        "error": "#ba1a1a",
+                        "on-surface": "#1a1c1c",
+                        "tertiary-fixed": "#e4e2e1",
+                        "on-secondary-container": "#636262",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e2e2e2",
+                        "background": "#f9f9f9",
+                        "surface-dim": "#dadada",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-background": "#1a1c1c",
+                        "surface-container-low": "#f3f3f3",
+                        "primary-fixed-dim": "#ffba35",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "tertiary-container": "#c4c2c2",
+                        "surface": "#f9f9f9"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "margin-desktop": "64px",
+                        "section-gap": "80px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "base": "8px"
+                    },
+                    fontFamily: {
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "button-text": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "spec-label": ["JetBrains Mono"]
+                    },
+                    fontSize: {
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "button-text": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "spec-label": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f9f9f9; color: #1a1c1c; }
+        .machine-card-hover:hover { box-shadow: 4px 4px 0px 0px #ffb400; transform: translate(-2px, -2px); transition: all 0.2s ease; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface w-full top-0 sticky z-50 border-b border-outline-variant dark:border-secondary transition-colors duration-200">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-base max-w-full mx-auto">
+<div class="flex items-center gap-2">
+<img alt="spetstexnika.bor Logo" class="w-10 h-10 object-contain rounded-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCriGWdqjWvRv2SYvFenh6YTjmxQL7QfBqOLou0wHooqNJcLYwgxgwbcHJyv4KLFgDHEyd6mVgAsG2xghk3zI_YNpc2OzX6-8BjgtsZKhzj2DJr1MZnF8qDtaszWIdH0TV3zsHc8YTh2MpvU7yYt7ojhJKqHgvygmMUvLdEjeZfkXCNqcQb0FlXX1oGMzl4QFm3cufWPr9LocidsPpvUgHagJ7kASMGvZoF98gBjEbGeDE0p5ZGjebxoQ"/>
+<span class="font-headline-sm text-headline-sm font-black text-primary dark:text-primary-fixed tracking-tighter">spetstexnika.bor</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-body-md text-body-md uppercase font-bold text-primary dark:text-primary-fixed border-b-2 border-primary hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Texnikalar</a>
+<a class="font-body-md text-body-md uppercase font-bold text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Logistika</a>
+<a class="font-body-md text-body-md uppercase font-bold text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Biz haqimizda</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-surface-container-low rounded-md px-3 py-2 border border-surface-variant">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none outline-none text-body-md text-on-surface w-48 focus:ring-0" placeholder="Qidirish..." type="text"/>
+</div>
+<button class="bg-primary-container text-[#1A1A1A] font-button-text text-button-text uppercase font-bold px-6 py-3 rounded hover:bg-inverse-primary transition-colors">Ijaraga olish</button>
+</div>
+</div>
+</header>
+<main class="flex-grow w-full max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-section-gap grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Sidebar Filters & Calculator -->
+<aside class="lg:col-span-4 flex flex-col gap-gutter">
+<!-- Filters -->
+<div class="bg-surface-container-lowest p-6 border border-surface-variant rounded-md">
+<h2 class="font-headline-sm text-headline-sm mb-6 pb-4 border-b border-surface-variant">Filtrlar</h2>
+<div class="mb-6">
+<label class="font-spec-label text-spec-label block mb-2 text-on-surface-variant">Harakat turi</label>
+<div class="space-y-2">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="form-checkbox text-primary-container border-outline rounded focus:ring-primary-container" type="checkbox"/>
+<span class="font-body-md text-body-md">G'ildirakli (Wheeled)</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="form-checkbox text-primary-container border-outline rounded focus:ring-primary-container" type="checkbox"/>
+<span class="font-body-md text-body-md">Gusenitsali (Crawler)</span>
+</label>
+</div>
+</div>
+<div>
+<label class="font-spec-label text-spec-label block mb-2 text-on-surface-variant">Paqir hajmi (m³)</label>
+<input class="w-full accent-primary-container" max="3.0" min="0.5" step="0.1" type="range"/>
+<div class="flex justify-between font-spec-label text-spec-label text-on-surface-variant mt-2">
+<span>0.5 m³</span>
+<span>3.0 m³</span>
+</div>
+</div>
+</div>
+<!-- Price Calculator -->
+<div class="bg-[#1A1A1A] p-6 rounded-md text-on-primary">
+<h2 class="font-headline-sm text-headline-sm mb-2 text-primary-container">Kalkulyator</h2>
+<p class="font-body-md text-body-md text-tertiary-fixed-dim mb-6">Logistika xarajatlarini hisoblang</p>
+<div class="mb-4">
+<label class="font-spec-label text-spec-label block mb-1 text-tertiary-fixed-dim">Texnika turi</label>
+<select class="w-full bg-surface-container-lowest text-on-surface border-2 border-transparent focus:border-primary-container rounded p-2 font-body-md" id="calc-type">
+<option value="wheeled">G'ildirakli</option>
+<option value="crawler">Gusenitsali (Tral kerak)</option>
+</select>
+</div>
+<div class="mb-6">
+<label class="font-spec-label text-spec-label block mb-1 text-tertiary-fixed-dim">Masofa (km)</label>
+<input class="w-full bg-surface-container-lowest text-on-surface border-2 border-transparent focus:border-primary-container rounded p-2 font-body-md" id="calc-dist" type="number" value="10"/>
+</div>
+<div class="hidden bg-error-container text-on-error-container p-3 rounded mb-4 font-body-md text-sm border-l-4 border-error" id="trailer-warning">
+<span class="material-symbols-outlined text-sm align-middle mr-1" data-icon="warning">warning</span>
+                    Ushbu masofa yoki texnika turi uchun tral (tirkama) talab qilinadi.
+                </div>
+<div class="border-t border-[#333333] pt-4 mt-2">
+<div class="flex justify-between items-center mb-2">
+<span class="font-spec-label text-spec-label text-tertiary-fixed-dim">Texnika ijara (kun):</span>
+<span class="font-body-md text-body-md">2,500,000 so'm</span>
+</div>
+<div class="flex justify-between items-center mb-4" id="logistics-cost-row">
+<span class="font-spec-label text-spec-label text-tertiary-fixed-dim">Logistika (tral bilan):</span>
+<span class="font-body-md text-body-md" id="logistics-cost">0 so'm</span>
+</div>
+<div class="flex justify-between items-end">
+<span class="font-headline-sm text-headline-sm">Jami:</span>
+<span class="font-headline-md text-headline-md text-primary-container" id="total-cost">2,500,000</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Catalog Grid -->
+<section class="lg:col-span-8">
+<div class="flex justify-between items-end mb-6 border-b border-surface-variant pb-4">
+<div>
+<h1 class="font-headline-lg text-headline-lg md:font-headline-lg font-black tracking-tight">Katalog</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Mavjud Volvo ekskavatorlari</p>
+</div>
+<div class="hidden md:flex gap-2">
+<button class="p-2 border border-surface-variant rounded bg-surface-container hover:bg-surface-variant"><span class="material-symbols-outlined" data-icon="grid_view">grid_view</span></button>
+<button class="p-2 border border-surface-variant rounded hover:bg-surface-variant"><span class="material-symbols-outlined" data-icon="view_list">view_list</span></button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Card 1 -->
+<article class="bg-surface-container-lowest border border-[#333333] rounded-md overflow-hidden machine-card-hover flex flex-col cursor-pointer">
+<div class="bg-[#F5F5F5] h-48 w-full relative">
+<img alt="Volvo EC60" class="w-full h-full object-cover mix-blend-multiply" src="https://lh3.googleusercontent.com/aida/AEtjO1XgievqXOiBv__PAG-vzE4PcYMQPbqN81FuBziSyOiI64MiQmt8eNGcoriU51kG4TVu5pfgwBkq5Ld65oglK-kwfj9alW47uwzdgtLqrU6UAe1BynKrp9WuDlL13ct5gAaXda_IB0uBnvdQkF0_k4PGxDtrXt-rkfEwPOLs_Pyqax5uRxrWmk-EnI8rfa2XlJKclyFwQAEL2L8bBS5agmr2pGqo5xzePv999OKX2yqLfn9dN9Jz36VgJ6Hm"/>
+<span class="absolute top-4 right-4 bg-primary-container text-[#1A1A1A] font-spec-label px-2 py-1 rounded-sm text-xs font-bold uppercase">G'ildirakli</span>
+</div>
+<div class="p-4 flex-grow flex flex-col">
+<h3 class="font-headline-sm text-headline-sm mb-1">Volvo EC60</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 flex-grow">Kompakt g'ildirakli ekskavator, shahar sharoitida ishlash uchun ideal.</p>
+<div class="grid grid-cols-3 gap-2 border-t border-surface-variant pt-4 mt-auto">
+<div class="text-center">
+<span class="block font-spec-label text-[10px] text-on-surface-variant mb-1">OG'IRLIGI</span>
+<span class="font-spec-label text-sm font-bold">5.8 t</span>
+</div>
+<div class="text-center border-l border-r border-surface-variant">
+<span class="block font-spec-label text-[10px] text-on-surface-variant mb-1">PAQIR HAJMI</span>
+<span class="font-spec-label text-sm font-bold">0.2 m³</span>
+</div>
+<div class="text-center">
+<span class="block font-spec-label text-[10px] text-on-surface-variant mb-1">QUVVATI</span>
+<span class="font-spec-label text-sm font-bold">44 kVt</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="bg-surface-container-lowest border border-[#333333] rounded-md overflow-hidden machine-card-hover flex flex-col cursor-pointer">
+<div class="bg-[#F5F5F5] h-48 w-full relative">
+<img alt="Volvo EC140" class="w-full h-full object-cover mix-blend-multiply" src="https://lh3.googleusercontent.com/aida/AEtjO1X4r6oVpuSHSc8w0BleJx6nc-oazvH0UlDoOeWOMr45QyxMysPbtz9Ea9DfYRIRGyyZ3J3w_Hv7bZhSBqwltv00msI2edmlCBBXQ0GSw9QEvgKbURtlmFnvc7NphYqcG0VRe9zGR2Q1SU4YKdDxgym2Ol71lAGXqz7MX9gZIVEr51Iyz0rHGmRErWmnqWo160Y9oLAn1WLFbn_o4ryVP7z0wezXxO2yLnvkUReHGhF1CFqHBR0TZhn8xzHc"/>
+<span class="absolute top-4 right-4 bg-primary-container text-[#1A1A1A] font-spec-label px-2 py-1 rounded-sm text-xs font-bold uppercase">G'ildirakli</span>
+</div>
+<div class="p-4 flex-grow flex flex-col">
+<h3 class="font-headline-sm text-headline-sm mb-1">Volvo EW140</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 flex-grow">O'rta sig'imli g'ildirakli ekskavator, yuqori harakatchanlik.</p>
+<div class="grid grid-cols-3 gap-2 border-t border-surface-variant pt-4 mt-auto">
+<div class="text-center">
+<span class="block font-spec-label text-[10px] text-on-surface-variant mb-1">OG'IRLIGI</span>
+<span class="font-spec-label text-sm font-bold">14.5 t</span>
+</div>
+<div class="text-center border-l border-r border-surface-variant">
+<span class="block font-spec-label text-[10px] text-on-surface-variant mb-1">PAQIR HAJMI</span>
+<span class="font-spec-label text-sm font-bold">0.8 m³</span>
+</div>
+<div class="text-center">
+<span class="block font-spec-label text-[10px] text-on-surface-variant mb-1">QUVVATI</span>
+<span class="font-spec-label text-sm font-bold">105 kVt</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="bg-surface-container-lowest border border-[#333333] rounded-md overflow-hidden machine-card-hover flex flex-col cursor-pointer md:col-span-2">
+<div class="flex flex-col md:flex-row h-full">
+<div class="bg-[#F5F5F5] md:w-1/2 h-48 md:h-auto relative">
+<img alt="Volvo EC220 Crawler" class="w-full h-full object-cover mix-blend-multiply" src="https://lh3.googleusercontent.com/aida/AEtjO1UgF0N53woeXsmo7_nF_fSnFQif-QCzyQ_UTOLaqPbLTGsZ0Xbm_f-kXn6GCylyCcoT0yG-K8q-PVxSUkW0VnAyF4H3nUk4H7_LXQLFJ0wwhEUBzdQu5mCa4h1BMtB9SC16MjD5nfXTA3QsJboTFXv3CQKjn_fs7HMjo-HSz3zo5u19gJgEak0IZ_q9rfbvhd2AZI2yZFLfzWUIqjgnDvY1c5X-I4Us5qh6ZRuXzIIvvNJ4T3ZUsfBmIjUx"/>
+<span class="absolute top-4 right-4 bg-[#1A1A1A] text-on-primary font-spec-label px-2 py-1 rounded-sm text-xs font-bold uppercase border border-primary-container">Gusenitsali</span>
+</div>
+<div class="p-6 md:w-1/2 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md">Volvo EC220</h3>
+<span class="text-primary font-bold">Ommabop</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">Og'ir yuklarni ko'tarish va yirik qurilish ob'ektlari uchun mo'ljallangan kuchli gusenitsali ekskavator. Tuproq ishlari uchun eng maqbul yechim.</p>
+</div>
+<div class="grid grid-cols-3 gap-4 border-t border-surface-variant pt-4">
+<div>
+<span class="block font-spec-label text-xs text-on-surface-variant mb-1">OG'IRLIGI</span>
+<span class="font-spec-label text-base font-bold">22.8 t</span>
+</div>
+<div class="border-l border-r border-surface-variant px-4">
+<span class="block font-spec-label text-xs text-on-surface-variant mb-1">PAQIR HAJMI</span>
+<span class="font-spec-label text-base font-bold">1.2 m³</span>
+</div>
+<div class="pl-4">
+<span class="block font-spec-label text-xs text-on-surface-variant mb-1">QUVVATI</span>
+<span class="font-spec-label text-base font-bold">129 kVt</span>
+</div>
+</div>
+</div>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-secondary dark:bg-on-surface w-full mt-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-section-gap w-full max-w-7xl mx-auto">
+<div class="md:col-span-1">
+<span class="font-headline-sm text-headline-sm text-primary mb-4 block">spetstexnika.bor</span>
+<p class="font-spec-label text-spec-label text-on-secondary/80 mt-2">Professional qurilish texnikalari ijarasi.</p>
+</div>
+<div class="md:col-span-3 flex flex-wrap gap-x-8 gap-y-4 md:justify-end items-center">
+<a class="font-spec-label text-spec-label text-on-secondary/80 hover:text-primary transition-colors" href="#">Xavfsizlik</a>
+<a class="font-spec-label text-spec-label text-on-secondary/80 hover:text-primary transition-colors" href="#">Foydalanish shartlari</a>
+<a class="font-spec-label text-spec-label text-on-secondary/80 hover:text-primary transition-colors" href="#">Kontaktlar</a>
+<a class="font-spec-label text-spec-label text-on-secondary/80 hover:text-primary transition-colors" href="#">Texnik xizmat</a>
+<a class="font-spec-label text-spec-label text-on-secondary/80 hover:text-primary transition-colors" href="#">Hamkorlik</a>
+</div>
+<div class="col-span-1 md:col-span-4 border-t border-on-secondary/20 pt-8 mt-4 text-center md:text-left">
+<span class="font-spec-label text-spec-label text-on-secondary/60">© 2024 spetstexnika.bor. Barcha huquqlar himoyalangan.</span>
+</div>
+</div>
+</footer>
+<script>
+        // Simple calculator logic for demo
+        const typeSelect = document.getElementById('calc-type');
+        const distInput = document.getElementById('calc-dist');
+        const warning = document.getElementById('trailer-warning');
+        const logisticsCostEl = document.getElementById('logistics-cost');
+        const totalCostEl = document.getElementById('total-cost');
+        
+        function updateCalc() {
+            const type = typeSelect.value;
+            const dist = parseInt(distInput.value) || 0;
+            let needsTrailer = false;
+            let logisticsCost = 0;
+            const baseRent = 2500000;
+
+            if (type === 'crawler') {
+                needsTrailer = true;
+            } else if (type === 'wheeled' && dist > 15) {
+                needsTrailer = true;
+            }
+
+            if (needsTrailer) {
+                warning.classList.remove('hidden');
+                logisticsCost = 1500000 + (dist * 20000); // Base trailer + per km
+            } else {
+                warning.classList.add('hidden');
+                logisticsCost = dist * 10000; // Just driving cost
+            }
+
+            logisticsCostEl.textContent = logisticsCost.toLocaleString() + " so'm";
+            totalCostEl.textContent = (baseRent + logisticsCost).toLocaleString();
+        }
+
+        typeSelect.addEventListener('change', updateCalc);
+        distInput.addEventListener('input', updateCalc);
+    </script>
+</body></html>

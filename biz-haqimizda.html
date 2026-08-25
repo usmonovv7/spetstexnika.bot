@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Biz Haqimizda - VOLVO RENT & Spetstexnika.bor</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="assets/css/custom.css"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed-dim": "#ffba35",
+                        "on-primary-container": "#6b4900",
+                        "primary": "#7e5700",
+                        "on-surface": "#1a1c1c",
+                        "surface": "#f9f9f9",
+                        "secondary": "#1a1a1a",
+                        "background": "#f9f9f9",
+                        "error": "#ba1a1a",
+                        "primary-container": "#ffb400",
+                        "surface-container": "#eeeeee",
+                        "surface-container-high": "#e8e8e8",
+                        "on-surface-variant": "#514532",
+                        "outline": "#847560",
+                        "outline-variant": "#d6c4ac"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter", "sans-serif"],
+                        "spec-label": ["JetBrains Mono", "monospace"],
+                        "headline-lg": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased flex flex-col min-h-screen">
+
+    <header class="bg-surface docked full-width top-0 border-b-2 border-primary-container sticky z-50 shadow-sm">
+        <div class="flex justify-between items-center w-full px-4 md:px-16 py-4 max-w-7xl mx-auto">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="assets/images/logo.png" alt="Volvo Rent Logo" class="h-10 w-auto object-contain" onerror="this.src='assets/images/spetstexnika_logo.png'">
+                <div class="flex flex-col">
+                    <span class="text-xl font-extrabold tracking-tighter text-on-surface uppercase">VOLVO RENT</span>
+                    <span class="text-[10px] font-mono-spec text-primary font-bold tracking-widest uppercase">Spetstexnika.bor</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 font-semibold text-sm uppercase tracking-wide">
+                <a href="index.html" class="text-on-surface-variant hover:text-primary transition-colors">Bosh Sahifa</a>
+                <a href="katalog.html" class="text-on-surface-variant hover:text-primary transition-colors">Katalog & Kalkulyator</a>
+                <a href="logistika.html" class="text-on-surface-variant hover:text-primary transition-colors">Logistika (Tral)</a>
+                <a href="biz-haqimizda.html" class="text-primary border-b-2 border-primary pb-1">Biz Haqimizda</a>
+                <a href="design-system.html" class="text-on-surface-variant hover:text-primary transition-colors text-xs opacity-75">Design System</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="katalog.html" class="bg-primary-container text-[#1a1a1a] font-bold uppercase px-5 py-2.5 rounded hover:bg-primary-fixed-dim transition-all hard-shadow-dark text-xs tracking-wider">
+                    Ijaraga Olish
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="bg-[#1A1A1A] text-white py-16 border-b border-[#333333]">
+        <div class="max-w-7xl mx-auto px-4 md:px-16 space-y-4">
+            <span class="font-mono-spec text-primary-container text-xs font-bold uppercase">Kompaniya Haqida</span>
+            <h1 class="text-3xl md:text-5xl font-extrabold uppercase text-white">Volvo Rent va Spetstexnika.bor Platformasi</h1>
+            <p class="text-surface-container-high max-w-3xl text-base">
+                O'zbekistonda og'ir sanoat, kanyerlar, yo'l va shahar qurilishlari uchun eng quvvatli va sertifikatlangan Volvo ekskavatorlarini yetkazib beruvchi yetakchi kompaniya.
+            </p>
+        </div>
+    </section>
+
+    <!-- Company Stats -->
+    <section class="py-16 max-w-7xl mx-auto px-4 md:px-16 w-full space-y-16">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-lg hard-shadow-dark">
+                <div class="text-4xl font-extrabold text-primary font-mono-spec">50+</div>
+                <div class="text-xs text-on-surface-variant uppercase font-mono-spec mt-2 font-bold">Maxsus Texnikalar</div>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-lg hard-shadow-dark">
+                <div class="text-4xl font-extrabold text-primary font-mono-spec">12+</div>
+                <div class="text-xs text-on-surface-variant uppercase font-mono-spec mt-2 font-bold">Yillik Tajriba</div>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-lg hard-shadow-dark">
+                <div class="text-4xl font-extrabold text-primary font-mono-spec">1000+</div>
+                <div class="text-xs text-on-surface-variant uppercase font-mono-spec mt-2 font-bold">Bajarilgan Loyihalar</div>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-lg hard-shadow-dark">
+                <div class="text-4xl font-extrabold text-primary font-mono-spec">100%</div>
+                <div class="text-xs text-on-surface-variant uppercase font-mono-spec mt-2 font-bold">Texnik Tayyorgarlik</div>
+            </div>
+        </div>
+
+        <!-- Details Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <h2 class="text-3xl font-bold text-on-surface uppercase">Sanoat Standartlari va Xavfsizlik</h2>
+                <p class="text-on-surface-variant leading-relaxed text-sm">
+                    Barcha ekskavatorlarimiz muntazam ravishda kompyuter diagnostikasidan va ISO standartlariga mos rasmiy servis ko'rigidan o'tadi. Har bir mashinaga tajribali va xavfsizlik texnikasiga rioya qiluvchi malakali operator biriktirilgan.
+                </p>
+                <div class="space-y-3 font-mono-spec text-sm">
+                    <div class="flex items-center gap-3 p-3 bg-surface-container rounded">
+                        <span class="material-symbols-outlined text-primary font-bold">check_circle</span>
+                        <strong>Original Volvo Eko-Dvigatellar (Tejamkor va Quvvatli)</strong>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 bg-surface-container rounded">
+                        <span class="material-symbols-outlined text-primary font-bold">check_circle</span>
+                        <strong>GPS monitoring va telemetry bilan jihozlangan</strong>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 bg-surface-container rounded">
+                        <span class="material-symbols-outlined text-primary font-bold">check_circle</span>
+                        <strong>24/7 Servis va joyida ta'mirlash brigadasi</strong>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <img src="assets/images/volvo_crawler.png" alt="Volvo Fleet" class="w-full h-auto rounded-lg border-2 border-primary-container hard-shadow-dark object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1A1A1A] text-white border-t border-[#333333] mt-auto">
+        <div class="max-w-7xl mx-auto px-4 md:px-16 py-12 text-center text-xs font-mono-spec text-surface-container-high">
+            © 2026 Volvo Rent & Spetstexnika.bor. Barcha huquqlar himoyalangan.
+        </div>
+    </footer>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

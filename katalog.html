@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Volvo Ekskavatorlar Katalogi va kalkulyator - VOLVO RENT</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="assets/css/custom.css"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed-dim": "#ffba35",
+                        "on-primary-container": "#6b4900",
+                        "primary": "#7e5700",
+                        "on-surface": "#1a1c1c",
+                        "surface": "#f9f9f9",
+                        "secondary": "#1a1a1a",
+                        "background": "#f9f9f9",
+                        "error": "#ba1a1a",
+                        "primary-container": "#ffb400",
+                        "surface-container": "#eeeeee",
+                        "surface-container-high": "#e8e8e8",
+                        "on-surface-variant": "#514532",
+                        "outline": "#847560",
+                        "outline-variant": "#d6c4ac"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter", "sans-serif"],
+                        "spec-label": ["JetBrains Mono", "monospace"],
+                        "headline-lg": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container flex flex-col min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-surface docked full-width top-0 border-b-2 border-primary-container sticky z-50 shadow-sm">
+        <div class="flex justify-between items-center w-full px-4 md:px-16 py-4 max-w-7xl mx-auto">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="assets/images/logo.png" alt="Volvo Rent Logo" class="h-10 w-auto object-contain" onerror="this.src='assets/images/spetstexnika_logo.png'">
+                <div class="flex flex-col">
+                    <span class="text-xl font-extrabold tracking-tighter text-on-surface uppercase">VOLVO RENT</span>
+                    <span class="text-[10px] font-mono-spec text-primary font-bold tracking-widest uppercase">Spetstexnika.bor</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 font-semibold text-sm uppercase tracking-wide">
+                <a href="index.html" class="text-on-surface-variant hover:text-primary transition-colors">Bosh Sahifa</a>
+                <a href="katalog.html" class="text-primary border-b-2 border-primary pb-1">Katalog & Kalkulyator</a>
+                <a href="logistika.html" class="text-on-surface-variant hover:text-primary transition-colors">Logistika (Tral)</a>
+                <a href="biz-haqimizda.html" class="text-on-surface-variant hover:text-primary transition-colors">Biz Haqimizda</a>
+                <a href="design-system.html" class="text-on-surface-variant hover:text-primary transition-colors text-xs opacity-75">Design System</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <div class="relative group hidden md:block">
+                    <button class="flex items-center gap-1 p-2 border border-outline-variant rounded bg-surface font-mono-spec text-xs font-bold">
+                        <span class="material-symbols-outlined text-sm">language</span>
+                        <span class="lang-btn-text">UZ</span>
+                    </button>
+                    <div class="absolute right-0 top-full hidden group-hover:block bg-white border border-outline-variant shadow-lg rounded py-1 z-50 min-w-[80px]">
+                        <button onclick="setLanguage('UZ')" class="w-full text-left px-3 py-1 text-xs hover:bg-primary-container font-mono-spec font-bold">UZ</button>
+                        <button onclick="setLanguage('RU')" class="w-full text-left px-3 py-1 text-xs hover:bg-primary-container font-mono-spec font-bold">RU</button>
+                        <button onclick="setLanguage('EN')" class="w-full text-left px-3 py-1 text-xs hover:bg-primary-container font-mono-spec font-bold">EN</button>
+                    </div>
+                </div>
+
+                <a href="#kalkulyator-section" class="bg-primary-container text-[#1a1a1a] font-bold uppercase px-5 py-2.5 rounded hover:bg-primary-fixed-dim transition-all hard-shadow-dark text-xs tracking-wider">
+                    Hisoblash
+                </a>
+
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-on-surface">
+                    <span class="material-symbols-outlined text-2xl">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-drawer" class="hidden md:hidden border-t border-outline-variant bg-surface px-4 py-4 space-y-3 font-semibold text-sm">
+            <a href="index.html" class="block text-on-surface-variant">Bosh Sahifa</a>
+            <a href="katalog.html" class="block text-primary">Katalog & Kalkulyator</a>
+            <a href="logistika.html" class="block text-on-surface-variant">Logistika (Tral)</a>
+            <a href="biz-haqimizda.html" class="block text-on-surface-variant">Biz Haqimizda</a>
+            <a href="design-system.html" class="block text-on-surface-variant text-xs opacity-75">Design System</a>
+        </div>
+    </header>
+
+    <!-- Header Section -->
+    <section class="bg-[#1A1A1A] text-white py-12 border-b border-[#333333]">
+        <div class="max-w-7xl mx-auto px-4 md:px-16">
+            <h1 class="text-3xl md:text-5xl font-extrabold uppercase mb-3 text-white">Ekskavatorlar Katalogi & Kalkulyator</h1>
+            <p class="text-surface-container-high max-w-2xl text-sm md:text-base">
+                Loyiha ehtiyojlaringizga mos keladigan Volvo ekskavatorini tanlang, texnik ko'rsatkichlarni solishtiring va aniq smetani hisoblang.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 md:px-16 py-12 w-full space-y-16">
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant pb-4">
+            <div class="flex flex-wrap gap-2">
+                <button onclick="filterCatalog('all', this)" class="filter-tab-btn px-4 py-2 rounded text-xs font-mono-spec uppercase font-bold bg-primary-container text-on-surface transition-all">
+                    Barchasi (7)
+                </button>
+                <button onclick="filterCatalog('wheeled', this)" class="filter-tab-btn px-4 py-2 rounded text-xs font-mono-spec uppercase font-bold bg-surface-container-high text-on-surface-variant hover:bg-primary-container transition-all">
+                    G'ildirakli (2)
+                </button>
+                <button onclick="filterCatalog('crawler', this)" class="filter-tab-btn px-4 py-2 rounded text-xs font-mono-spec uppercase font-bold bg-surface-container-high text-on-surface-variant hover:bg-primary-container transition-all">
+                    Gusenitsali (4)
+                </button>
+                <button onclick="filterCatalog('mini', this)" class="filter-tab-btn px-4 py-2 rounded text-xs font-mono-spec uppercase font-bold bg-surface-container-high text-on-surface-variant hover:bg-primary-container transition-all">
+                    Mini-Ekskavator (1)
+                </button>
+            </div>
+            <div class="text-xs font-mono-spec text-on-surface-variant">
+                * Barcha narxlar operator xizmatini o'z ichiga oladi
+            </div>
+        </div>
+
+        <!-- Catalog Grid -->
+        <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- Card 1: EC60 Mini -->
+            <div data-category="mini" class="equipment-card bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col hard-shadow-hover">
+                <div class="h-56 bg-surface-container relative">
+                    <img src="assets/images/volvo_ec60.png" alt="Volvo EC60" class="w-full h-full object-cover">
+                    <span class="absolute top-3 left-3 bg-primary-fixed-dim text-[#1a1a1a] font-mono-spec text-xs font-bold px-2.5 py-1 rounded uppercase">Mini Gusenitsali</span>
+                </div>
+                <div class="p-6 flex flex-col flex-grow justify-between space-y-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-on-surface">Volvo EC60 Compact</h3>
+                        <p class="text-sm text-on-surface-variant mt-1">Tor shahar ko'chalari, ariqlar va ixcham qurilish obyektlari uchun.</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-xs font-mono-spec py-3 border-y border-outline-variant">
+                        <div><span class="text-on-surface-variant block">Paqir hajmi:</span><strong>0.25 m³</strong></div>
+                        <div><span class="text-on-surface-variant block">Og'irligi:</span><strong>6 Tonna</strong></div>
+                        <div><span class="text-on-surface-variant block">Quvvat:</span><strong>55 HP</strong></div>
+                        <div><span class="text-on-surface-variant block">Chuqurlik:</span><strong>3.8 m</strong></div>
+                    </div>
+                    <div class="flex items-center justify-between pt-2">
+                        <div>
+                            <span class="text-xs text-on-surface-variant font-mono-spec block">Kunlik stavka:</span>
+                            <strong class="text-lg font-bold text-primary font-mono-spec">1,500,000 UZS</strong>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="showSpecModal('volvo-ec60')" class="bg-surface-container text-on-surface font-bold text-xs px-3 py-2 rounded border border-outline-variant hover:bg-outline-variant">
+                                Pasport
+                            </button>
+                            <button onclick="quickRentModel('volvo-ec60')" class="bg-[#1a1a1a] text-white font-bold uppercase text-xs px-4 py-2 rounded hover:bg-primary transition-colors">
+                                Hisoblash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: EW145 Wheeled -->
+            <div data-category="wheeled" class="equipment-card bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col hard-shadow-hover">
+                <div class="h-56 bg-surface-container relative">
+                    <img src="assets/images/volvo_wheeled.png" alt="Volvo EW145" class="w-full h-full object-cover">
+                    <span class="absolute top-3 left-3 bg-primary-container text-[#1a1a1a] font-mono-spec text-xs font-bold px-2.5 py-1 rounded uppercase">G'ildirakli</span>
+                </div>
+                <div class="p-6 flex flex-col flex-grow justify-between space-y-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-on-surface">Volvo EW145 Wheeled</h3>
+                        <p class="text-sm text-on-surface-variant mt-1">Harakatchan g'ildirakli shassi, asfalt va kommunal yo'llarda tezkor ko'chish.</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-xs font-mono-spec py-3 border-y border-outline-variant">
+                        <div><span class="text-on-surface-variant block">Paqir hajmi:</span><strong>0.75 m³</strong></div>
+                        <div><span class="text-on-surface-variant block">Og'irligi:</span><strong>15 Tonna</strong></div>
+                        <div><span class="text-on-surface-variant block">Quvvat:</span><strong>140 HP</strong></div>
+                        <div><span class="text-on-surface-variant block">Chuqurlik:</span><strong>4.8 m</strong></div>
+                    </div>
+                    <div class="flex items-center justify-between pt-2">
+                        <div>
+                            <span class="text-xs text-on-surface-variant font-mono-spec block">Kunlik stavka:</span>
+                            <strong class="text-lg font-bold text-primary font-mono-spec">2,800,000 UZS</strong>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="showSpecModal('volvo-ew145')" class="bg-surface-container text-on-surface font-bold text-xs px-3 py-2 rounded border border-outline-variant hover:bg-outline-variant">
+                                Pasport
+                            </button>
+                            <button onclick="quickRentModel('volvo-ew145')" class="bg-[#1a1a1a] text-white font-bold uppercase text-xs px-4 py-2 rounded hover:bg-primary transition-colors">
+                                Hisoblash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: EW160E Wheeled -->
+            <div data-category="wheeled" class="equipment-card bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col hard-shadow-hover">
+                <div class="h-56 bg-surface-container relative">
+                    <img src="assets/images/volvo_wheeled.png" alt="Volvo EW160E" class="w-full h-full object-cover">
+                    <span class="absolute top-3 left-3 bg-primary-container text-[#1a1a1a] font-mono-spec text-xs font-bold px-2.5 py-1 rounded uppercase">G'ildirakli</span>
+                </div>
+                <div class="p-6 flex flex-col flex-grow justify-between space-y-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-on-surface">Volvo EW160E Industrial</h3>
+                        <p class="text-sm text-on-surface-variant mt-1">Yuqori gidravlika quvvatiga ega eng mashhur g'ildirakli ekskavator.</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-xs font-mono-spec py-3 border-y border-outline-variant">
+                        <div><span class="text-on-surface-variant block">Paqir hajmi:</span><strong>0.85 m³</strong></div>
+                        <div><span class="text-on-surface-variant block">Og'irligi:</span><strong>17 Tonna</strong></div>
+                        <div><span class="text-on-surface-variant block">Quvvat:</span><strong>154 HP</strong></div>
+                        <div><span class="text-on-surface-variant block">Chuqurlik:</span><strong>5.2 m</strong></div>
+                    </div>
+                    <div class="flex items-center justify-between pt-2">
+                        <div>
+                            <span class="text-xs text-on-surface-variant font-mono-spec block">Kunlik stavka:</span>
+                            <strong class="text-lg font-bold text-primary font-mono-spec">3,200,000 UZS</strong>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="showSpecModal('volvo-ew160e')" class="bg-surface-container text-on-surface font-bold text-xs px-3 py-2 rounded border border-outline-variant hover:bg-outline-variant">
+                                Pasport
+                            </button>
+                            <button onclick="quickRentModel('volvo-ew160e')" class="bg-[#1a1a1a] text-white font-bold uppercase text-xs px-4 py-2 rounded hover:bg-primary transition-colors">
+                                Hisoblash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: EC210 Crawler -->
+            <div data-category="crawler" class="equipment-card bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col hard-shadow-hover">
+                <div class="h-56 bg-surface-container relative">
+                    <img src="assets/images/volvo_crawler.png" alt="Volvo EC210" class="w-full h-full object-cover">
+                    <span class="absolute top-3 left-3 bg-[#1a1a1a] text-white font-mono-spec text-xs font-bold px-2.5 py-1 rounded uppercase">Gusenitsali</span>
+                </div>
+                <div class="p-6 flex flex-col flex-grow justify-between space-y-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-on-surface">Volvo EC210 Prime</h3>
+                        <p class="text-sm text-on-surface-variant mt-1">O'rta va og'ir yer ishlari hamda qurilish kotlovanlari uchun standart model.</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-xs font-mono-spec py-3 border-y border-outline-variant">
+                        <div><span class="text-on-surface-variant block">Paqir hajmi:</span><strong>1.10 m³</strong></div>
+                        <div><span class="text-on-surface-variant block">Og'irligi:</span><strong>21 Tonna</strong></div>
+                        <div><span class="text-on-surface-variant block">Quvvat:</span><strong>165 HP</strong></div>
+                        <div><span class="text-on-surface-variant block">Chuqurlik:</span><strong>6.7 m</strong></div>
+                    </div>
+                    <div class="flex items-center justify-between pt-2">
+                        <div>
+                            <span class="text-xs text-on-surface-variant font-mono-spec block">Kunlik stavka:</span>
+                            <strong class="text-lg font-bold text-primary font-mono-spec">3,600,000 UZS</strong>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="showSpecModal('volvo-ec210')" class="bg-surface-container text-on-surface font-bold text-xs px-3 py-2 rounded border border-outline-variant hover:bg-outline-variant">
+                                Pasport
+                            </button>
+                            <button onclick="quickRentModel('volvo-ec210')" class="bg-[#1a1a1a] text-white font-bold uppercase text-xs px-4 py-2 rounded hover:bg-primary transition-colors">
+                                Hisoblash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: EC220D Crawler -->
+            <div data-category="crawler" class="equipment-card bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col hard-shadow-hover">
+                <div class="h-56 bg-surface-container relative">
+                    <img src="assets/images/volvo_crawler.png" alt="Volvo EC220D" class="w-full h-full object-cover">
+                    <span class="absolute top-3 left-3 bg-[#1a1a1a] text-white font-mono-spec text-xs font-bold px-2.5 py-1 rounded uppercase">Gusenitsali</span>
+                </div>
+                <div class="p-6 flex flex-col flex-grow justify-between space-y-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-on-surface">Volvo EC220D Heavy</h3>
+                        <p class="text-sm text-on-surface-variant mt-1">Kuchaytirilgan shassi va yuqori kovush kuchi bilan qattiq gruntlar uchun.</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-xs font-mono-spec py-3 border-y border-outline-variant">
+                        <div><span class="text-on-surface-variant block">Paqir hajmi:</span><strong>1.25 m³</strong></div>
+                        <div><span class="text-on-surface-variant block">Og'irligi:</span><strong>23 Tonna</strong></div>
+                        <div><span class="text-on-surface-variant block">Quvvat:</span><strong>174 HP</strong></div>
+                        <div><span class="text-on-surface-variant block">Chuqurlik:</span><strong>6.9 m</strong></div>
+                    </div>
+                    <div class="flex items-center justify-between pt-2">
+                        <div>
+                            <span class="text-xs text-on-surface-variant font-mono-spec block">Kunlik stavka:</span>
+                            <strong class="text-lg font-bold text-primary font-mono-spec">4,000,000 UZS</strong>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="showSpecModal('volvo-ec220d')" class="bg-surface-container text-on-surface font-bold text-xs px-3 py-2 rounded border border-outline-variant hover:bg-outline-variant">
+                                Pasport
+                            </button>
+                            <button onclick="quickRentModel('volvo-ec220d')" class="bg-[#1a1a1a] text-white font-bold uppercase text-xs px-4 py-2 rounded hover:bg-primary transition-colors">
+                                Hisoblash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6: EC300 Mining -->
+            <div data-category="crawler" class="equipment-card bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col hard-shadow-hover">
+                <div class="h-56 bg-surface-container relative">
+                    <img src="assets/images/volvo_crawler.png" alt="Volvo EC300" class="w-full h-full object-cover">
+                    <span class="absolute top-3 left-3 bg-red-700 text-white font-mono-spec text-xs font-bold px-2.5 py-1 rounded uppercase">Og'ir Gusenitsali</span>
+                </div>
+                <div class="p-6 flex flex-col flex-grow justify-between space-y-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-on-surface">Volvo EC300 Mining</h3>
+                        <p class="text-sm text-on-surface-variant mt-1">Yirik kotlovanlar, magistral yo'llar va kon loyihalari uchun ultra quvvat.</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-xs font-mono-spec py-3 border-y border-outline-variant">
+                        <div><span class="text-on-surface-variant block">Paqir hajmi:</span><strong>1.60 m³</strong></div>
+                        <div><span class="text-on-surface-variant block">Og'irligi:</span><strong>30 Tonna</strong></div>
+                        <div><span class="text-on-surface-variant block">Quvvat:</span><strong>230 HP</strong></div>
+                        <div><span class="text-on-surface-variant block">Chuqurlik:</span><strong>7.3 m</strong></div>
+                    </div>
+                    <div class="flex items-center justify-between pt-2">
+                        <div>
+                            <span class="text-xs text-on-surface-variant font-mono-spec block">Kunlik stavka:</span>
+                            <strong class="text-lg font-bold text-primary font-mono-spec">5,500,000 UZS</strong>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="showSpecModal('volvo-ec300')" class="bg-surface-container text-on-surface font-bold text-xs px-3 py-2 rounded border border-outline-variant hover:bg-outline-variant">
+                                Pasport
+                            </button>
+                            <button onclick="quickRentModel('volvo-ec300')" class="bg-[#1a1a1a] text-white font-bold uppercase text-xs px-4 py-2 rounded hover:bg-primary transition-colors">
+                                Hisoblash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 7: EC480 Heavy Mining -->
+            <div data-category="crawler" class="equipment-card bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden flex flex-col hard-shadow-hover">
+                <div class="h-56 bg-surface-container relative">
+                    <img src="assets/images/volvo_crawler.png" alt="Volvo EC480" class="w-full h-full object-cover">
+                    <span class="absolute top-3 left-3 bg-red-900 text-white font-mono-spec text-xs font-bold px-2.5 py-1 rounded uppercase">Kanyer & Mining</span>
+                </div>
+                <div class="p-6 flex flex-col flex-grow justify-between space-y-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-on-surface">Volvo EC480 Mining</h3>
+                        <p class="text-sm text-on-surface-variant mt-1">Konchilik, kanyerlar va sanoat ko'lamidagi yuklash ishlari uchun 50 tonnalik monster.</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-xs font-mono-spec py-3 border-y border-outline-variant">
+                        <div><span class="text-on-surface-variant block">Paqir hajmi:</span><strong>2.80 m³</strong></div>
+                        <div><span class="text-on-surface-variant block">Og'irligi:</span><strong>50 Tonna</strong></div>
+                        <div><span class="text-on-surface-variant block">Quvvat:</span><strong>375 HP</strong></div>
+                        <div><span class="text-on-surface-variant block">Chuqurlik:</span><strong>9.2 m</strong></div>
+                    </div>
+                    <div class="flex items-center justify-between pt-2">
+                        <div>
+                            <span class="text-xs text-on-surface-variant font-mono-spec block">Kunlik stavka:</span>
+                            <strong class="text-lg font-bold text-primary font-mono-spec">8,500,000 UZS</strong>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="showSpecModal('volvo-ec480')" class="bg-surface-container text-on-surface font-bold text-xs px-3 py-2 rounded border border-outline-variant hover:bg-outline-variant">
+                                Pasport
+                            </button>
+                            <button onclick="quickRentModel('volvo-ec480')" class="bg-[#1a1a1a] text-white font-bold uppercase text-xs px-4 py-2 rounded hover:bg-primary transition-colors">
+                                Hisoblash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- REAL-TIME RENTAL CALCULATOR WIDGET -->
+        <section id="kalkulyator-section" class="bg-surface-container-lowest border-2 border-primary-container rounded-lg p-6 md:p-10 hard-shadow-dark">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 gap-4 border-b border-outline-variant pb-6">
+                <div>
+                    <span class="font-mono-spec text-primary text-xs font-bold uppercase tracking-widest block mb-1">Interaktiv Dastur</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-on-surface uppercase flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">calculate</span> Real-Time Ijara Kalkulyatori
+                    </h2>
+                </div>
+                <div class="bg-primary-container text-[#1a1a1a] px-4 py-2 rounded font-mono-spec text-xs font-bold uppercase">
+                    Avto-hisoblash Yoqilgan
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Calculator Controls -->
+                <div class="lg:col-span-7 space-y-6">
+
+                    <!-- Select Model -->
+                    <div>
+                        <label class="block text-xs font-mono-spec text-on-surface-variant mb-2 font-bold uppercase">1. Ekskavator Modelini Tanlang</label>
+                        <select id="calc-model" onchange="updateCalculatorUI()" class="w-full border border-outline-variant rounded p-3 text-base bg-surface font-bold text-on-surface font-body-md focus:ring-2 focus:ring-primary-container outline-none">
+                            <option value="volvo-ec60">Volvo EC60 Compact (Mini / 6t / 0.25 m³)</option>
+                            <option value="volvo-ew145">Volvo EW145 Wheeled (G'ildirakli / 15t / 0.75 m³)</option>
+                            <option value="volvo-ew160e">Volvo EW160E Industrial (G'ildirakli / 17t / 0.85 m³)</option>
+                            <option value="volvo-ec210" selected>Volvo EC210 Prime (Gusenitsali / 21t / 1.10 m³)</option>
+                            <option value="volvo-ec220d">Volvo EC220D Heavy (Gusenitsali / 23t / 1.25 m³)</option>
+                            <option value="volvo-ec300">Volvo EC300 Mining (Og'ir / 30t / 1.60 m³)</option>
+                            <option value="volvo-ec480">Volvo EC480 Mining Monster (Kanyer / 50t / 2.80 m³)</option>
+                        </select>
+                    </div>
+
+                    <!-- Rate Type & Period Slider -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-mono-spec text-on-surface-variant mb-2 font-bold uppercase">2. Hisoblash Turi</label>
+                            <select id="calc-rate-type" onchange="updateCalculatorUI()" class="w-full border border-outline-variant rounded p-3 text-sm bg-surface font-body-md">
+                                <option value="daily">Kunbay (Kunlar bo'yicha)</option>
+                                <option value="hourly">Soatbay (Smenshina / Soatlar)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-xs font-mono-spec text-on-surface-variant font-bold uppercase">3. Ijara Muddati</label>
+                                <span id="calc-days-val" class="font-mono-spec font-bold text-primary text-sm">5 kun</span>
+                            </div>
+                            <input type="range" id="calc-days" min="1" max="60" value="5" oninput="updateCalculatorUI()">
+                        </div>
+                    </div>
+
+                    <!-- Distance Slider -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-xs font-mono-spec text-on-surface-variant font-bold uppercase">4. Obyektgacha Masofa (Logistika)</label>
+                            <span id="calc-dist-val" class="font-mono-spec font-bold text-primary text-sm">25 km</span>
+                        </div>
+                        <input type="range" id="calc-dist" min="0" max="300" step="5" value="25" oninput="updateCalculatorUI()">
+                    </div>
+
+                    <!-- Options -->
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <label class="flex items-center gap-2 cursor-pointer text-sm font-semibold select-none">
+                            <input type="checkbox" id="calc-fuel" onchange="updateCalculatorUI()" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary-container">
+                            <span>Yoqilg'i bilan ta'minlash (+150,000 UZS/soat)</span>
+                        </label>
+                    </div>
+
+                    <!-- Dynamic Trailer Notice Badge -->
+                    <div id="calc-trailer-notice" class="p-3 bg-surface-container border border-surface-container-high rounded text-sm text-on-surface-variant flex items-center gap-2">
+                        <!-- Dynamic via JS -->
+                    </div>
+
+                </div>
+
+                <!-- Live Price Quote Card -->
+                <div class="lg:col-span-5 bg-[#1A1A1A] text-white rounded-lg p-6 border-2 border-primary-container hard-shadow-yellow flex flex-col justify-between space-y-6">
+                    <div>
+                        <span class="font-mono-spec text-primary-container text-xs font-bold uppercase block mb-1">Smeta Natijasi</span>
+                        <h3 class="text-xl font-bold uppercase text-white mb-4">Moliyaviy Hisob-Kitob</h3>
+
+                        <div class="space-y-3 font-mono-spec text-sm">
+                            <div class="flex justify-between pb-2 border-b border-white/10">
+                                <span class="text-surface-container-high">Texnika ijarasi:</span>
+                                <strong id="calc-equip-price" class="text-white">- UZS</strong>
+                            </div>
+                            <div class="flex justify-between pb-2 border-b border-white/10">
+                                <span class="text-surface-container-high">Logistika (Tral):</span>
+                                <strong id="calc-logistics-fee" class="text-white">- UZS</strong>
+                            </div>
+                            <div class="flex justify-between pb-2 border-b border-white/10">
+                                <span class="text-surface-container-high">Muddatiy chegirma:</span>
+                                <strong id="calc-discount" class="text-primary-container">0%</strong>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-white/20">
+                            <span class="text-xs text-surface-container-high font-mono-spec block uppercase mb-1">Jami Smeta Qiymati:</span>
+                            <div id="calc-total" class="text-3xl font-extrabold text-primary-container font-mono-spec">0 UZS</div>
+                        </div>
+
+                        <div id="calc-model-specs" class="mt-6">
+                            <!-- Dynamic specs snippet -->
+                        </div>
+                    </div>
+
+                    <button id="calc-send-telegram" class="w-full bg-primary-container text-[#1a1a1a] font-bold uppercase py-4 rounded hover:bg-primary-fixed-dim transition-all hard-shadow-yellow text-sm tracking-wider flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined">send</span> Telegram Orqali Rasmiylashtirish
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#1A1A1A] text-white border-t border-[#333333] mt-auto">
+        <div class="max-w-7xl mx-auto px-4 md:px-16 py-12 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+            <div class="space-y-4">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl font-extrabold uppercase text-white">VOLVO RENT</span>
+                </div>
+                <p class="text-surface-container-high text-xs leading-relaxed">
+                    O'zbekiston bo'ylab professional Volvo ekskavatorlari ijarasi va logistika xizmati.
+                </p>
+                <div class="text-xs font-mono-spec text-primary-container">
+                    Powered by Spetstexnika.bor
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold text-white uppercase mb-3 font-mono-spec text-xs text-primary-container">Sahifalar</h4>
+                <ul class="space-y-2 text-surface-container-high text-xs font-medium">
+                    <li><a href="index.html" class="hover:text-primary-container">Bosh Sahifa</a></li>
+                    <li><a href="katalog.html" class="hover:text-primary-container">Katalog & Kalkulyator</a></li>
+                    <li><a href="logistika.html" class="hover:text-primary-container">Logistika (Tral)</a></li>
+                    <li><a href="biz-haqimizda.html" class="hover:text-primary-container">Biz Haqimizda</a></li>
+                    <li><a href="design-system.html" class="hover:text-primary-container">Design System</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white uppercase mb-3 font-mono-spec text-xs text-primary-container">Modellar</h4>
+                <ul class="space-y-2 text-surface-container-high text-xs font-medium">
+                    <li>Volvo EC60 Compact</li>
+                    <li>Volvo EW145 / EW160E</li>
+                    <li>Volvo EC210 / EC220D</li>
+                    <li>Volvo EC300 Mining</li>
+                    <li>Volvo EC480 Heavy</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white uppercase mb-3 font-mono-spec text-xs text-primary-container">Aloqa</h4>
+                <ul class="space-y-2 text-surface-container-high text-xs font-mono-spec">
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-container text-sm">call</span> +998 90 123 45 67</li>
+                    <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary-container text-sm">send</span> Telegram: @spetstexnika_bot</li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-white/10 text-center py-4 text-xs text-surface-container-high font-mono-spec">
+            © 2026 Volvo Rent & Spetstexnika.bor. Barcha huquqlar himoyalangan.
+        </div>
+    </footer>
+
+    <!-- Core Scripts -->
+    <script src="assets/js/calculator.js"></script>
+    <script src="assets/js/telegram-bot.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

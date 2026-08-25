@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html lang="uz"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Logistika va Tral Xizmatlari - VOLVO RENT</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed-dim": "#ffba35",
+                        "on-primary-container": "#6b4900",
+                        "inverse-on-surface": "#f1f1f1",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "primary": "#7e5700",
+                        "on-surface": "#1a1c1c",
+                        "surface-container-highest": "#e2e2e2",
+                        "surface-tint": "#7e5700",
+                        "surface": "#f9f9f9",
+                        "secondary": "#5f5e5e",
+                        "tertiary": "#5f5e5e",
+                        "on-secondary-fixed-variant": "#474746",
+                        "error-container": "#ffdad6",
+                        "background": "#f9f9f9",
+                        "tertiary-container": "#c4c2c2",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e8e8e8",
+                        "on-surface-variant": "#514532",
+                        "inverse-surface": "#2f3131",
+                        "on-primary-fixed-variant": "#5f4100",
+                        "tertiary-fixed": "#e4e2e1",
+                        "on-background": "#1a1c1c",
+                        "surface-container-low": "#f3f3f3",
+                        "on-secondary-container": "#636262",
+                        "primary-fixed": "#ffdeac",
+                        "surface-bright": "#f9f9f9",
+                        "surface-variant": "#e2e2e2",
+                        "outline": "#847560",
+                        "surface-dim": "#dadada",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#ffb400",
+                        "surface-container": "#eeeeee",
+                        "secondary-container": "#e2dfde",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "on-primary-fixed": "#281900",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "on-tertiary-container": "#505050",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#ffba35",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "outline-variant": "#d6c4ac",
+                        "on-tertiary": "#ffffff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "section-gap": "80px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter"],
+                        "spec-label": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "button-text": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "spec-label": ["14px", { lineHeight: "20px", letterSpacing: "0.05em", fontWeight: "500" }],
+                        "headline-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "800" }],
+                        "headline-sm": ["24px", { lineHeight: "32px", fontWeight: "700" }],
+                        "button-text": ["16px", { lineHeight: "20px", fontWeight: "600" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "headline-md": ["32px", { lineHeight: "40px", fontWeight: "700" }],
+                        "headline-lg-mobile": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Industrial Grid Pattern */
+        .industrial-grid {
+            background-image: 
+                linear-gradient(to right, rgba(0,0,0,0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        
+        .hard-shadow {
+            box-shadow: 4px 4px 0px 0px theme('colors.primary');
+        }
+        
+        .hard-shadow-hover:hover {
+            box-shadow: 4px 4px 0px 0px theme('colors.primary');
+            transform: translate(-2px, -2px);
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest docked full-width top-0 border-b-2 border-primary flat no shadows sticky z-50">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-full mx-auto">
+<!-- Brand -->
+<a class="text-headline-sm font-headline-sm font-black tracking-tighter text-on-surface flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-primary" data-weight="fill">precision_manufacturing</span>
+                VOLVO RENT
+            </a>
+<!-- Navigation (Web) -->
+<nav class="hidden md:flex gap-8 items-center h-full">
+<a class="text-on-surface-variant font-medium hover:bg-primary-fixed hover:text-primary-fixed-dim transition-colors px-3 py-2 rounded-DEFAULT" href="#">Texnikalar</a>
+<a class="text-primary border-b-4 border-primary pb-1 px-3 py-2 font-medium" href="#">Logistika</a>
+<a class="text-on-surface-variant font-medium hover:bg-primary-fixed hover:text-primary-fixed-dim transition-colors px-3 py-2 rounded-DEFAULT" href="#">Biz haqimizda</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2 text-on-surface-variant">
+<button class="p-2 hover:bg-primary-fixed rounded-full transition-colors scale-95 active:scale-90 duration-150 flex items-center justify-center">
+<span class="material-symbols-outlined">language</span>
+</button>
+<button class="p-2 hover:bg-primary-fixed rounded-full transition-colors scale-95 active:scale-90 duration-150 flex items-center justify-center">
+<span class="material-symbols-outlined">call</span>
+</button>
+<span class="font-button-text text-button-text font-bold px-2">UZ</span>
+</div>
+<button class="bg-primary-container text-on-surface font-button-text text-button-text uppercase tracking-wide px-6 py-3 border border-on-surface rounded-DEFAULT hover:bg-primary-fixed-dim transition-colors scale-95 active:scale-90 duration-150 font-bold hidden md:block">
+                    Ijaraga olish
+                </button>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden p-2 text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<main class="w-full">
+<!-- Hero Section -->
+<section class="relative w-full h-[60vh] min-h-[500px] flex items-center bg-inverse-surface overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-60" data-alt="" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUSgd7S-Sq8q9BRnc3_1jq8qdZfkrxEk1A3QnZ70NfUwS_gi9YodDW_5QpDwi5WX4tg466B7lig38Pt34-sWnJucR7Z8to_7umIj2PKDYU9Fw42HBxXG3sBnfqZi6pV1J5to4zJeQtP1zQNpY2KKEEtQ0CQCDcABjg6Odfes2kwHAysfHIMFGsaFJ6IAYBAVDYrH2hmEAQaaKELgl6X8MW7s_8Oo6j-KnVsHuHvsVqRIry0gZur4Tjzw"/>
+<div class="absolute inset-0 bg-gradient-to-r from-inverse-surface via-inverse-surface/80 to-transparent"></div>
+</div>
+<div class="relative z-10 w-full px-margin-mobile md:px-margin-desktop">
+<div class="max-w-3xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-primary-container text-on-primary-container font-spec-label text-spec-label mb-6 border border-on-primary-container uppercase">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+                        Og'ir Yuk Tashish
+                    </div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-primary mb-6 text-balance">
+                        Gabaritsiz va Og'ir Texnikalarni Ishonchli Tashish
+                    </h1>
+<p class="font-body-lg text-body-lg text-surface-container-highest mb-8 max-w-2xl">
+                        Ekskavatorlar, buldozerlar va boshqa og'ir qurilish texnikalarini O'zbekiston bo'ylab xavfsiz va o'z vaqtida yetkazib berish. Maxsus tral xizmatlari va to'liq logistika yechimlari.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary-container text-on-surface font-button-text text-button-text uppercase tracking-wide px-8 py-4 border border-on-surface hover:bg-primary-fixed-dim transition-colors font-bold flex items-center gap-2">
+                            Buyurtma Berish
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Transportation Rules Bento Grid -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-low industrial-grid">
+<div class="max-w-7xl mx-auto">
+<div class="mb-12">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Texnika Tashish Qoidalari</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">Turli xil texnikalar uchun maxsus talablar va standartlar. Har bir texnika turi o'zining gabariti va og'irligiga qarab alohida yondashuvni talab qiladi.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[250px]">
+<!-- Standard Excavators -->
+<div class="md:col-span-2 md:row-span-2 bg-surface-container-lowest border border-outline-variant p-8 flex flex-col justify-between group hard-shadow-hover">
+<div>
+<div class="w-12 h-12 bg-primary-container flex items-center justify-center mb-6 rounded-sm">
+<span class="material-symbols-outlined text-on-surface">downloading</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3">Gusenitsali Ekskavatorlar (20t - 40t)</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Standart trallar orqali tashiladi. Paqir yerga tiralgan holda, aylanma platforma qulflangan bo'lishi shart. Gusenitsalar yog'och to'sinlar bilan mahkamlanadi.</p>
+</div>
+<ul class="space-y-2 font-spec-label text-spec-label text-on-surface">
+<li class="flex items-center gap-2 border-b border-surface-variant pb-2"><span class="material-symbols-outlined text-primary text-[18px]">check_circle</span> Tral turi: Past ramali (Lowboy)</li>
+<li class="flex items-center gap-2 border-b border-surface-variant pb-2"><span class="material-symbols-outlined text-primary text-[18px]">check_circle</span> Mahkamlash: Zanjirli tortqichlar (min 4 ta)</li>
+</ul>
+</div>
+<!-- Wheeled Equipment -->
+<div class="bg-surface-container-lowest border border-outline-variant p-6 flex flex-col justify-between group hard-shadow-hover">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">G'ildirakli Texnika</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Shinalar bosimi tekshiriladi, tormoz tizimi bloklanadi.</p>
+</div>
+<div class="mt-4 pt-4 border-t border-surface-variant">
+<span class="font-spec-label text-spec-label text-primary uppercase">Maks og'irlik: 25t</span>
+</div>
+</div>
+<!-- Mini Equipment -->
+<div class="bg-surface-container-lowest border border-outline-variant p-6 flex flex-col justify-between group hard-shadow-hover">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Mini Ekskavatorlar</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Evakuator yoki kichik trallarda tashiladi. Bir nechta texnikani bitta reysda tashish imkoniyati.</p>
+</div>
+<div class="mt-4 pt-4 border-t border-surface-variant">
+<span class="font-spec-label text-spec-label text-primary uppercase">Maks og'irlik: 10t</span>
+</div>
+</div>
+<!-- Oversized Notification -->
+<div class="md:col-span-3 bg-inverse-surface border border-primary p-6 flex flex-col md:flex-row items-center justify-between gap-6 hard-shadow">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 bg-error flex-shrink-0 flex items-center justify-center rounded-sm">
+<span class="material-symbols-outlined text-on-error text-[32px]">warning</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-primary mb-1 uppercase tracking-wide">Oversize Load / Gabaritsiz Yuk</h3>
+<p class="font-body-md text-body-md text-surface-variant">Og'irligi 40 tonnadan, eni 2.5 metrdan oshadigan texnikalar uchun maxsus ruxsatnoma va kuzatuv (GAI) talab qilinadi.</p>
+</div>
+</div>
+<button class="bg-transparent text-primary-fixed-dim border-2 border-primary-fixed-dim font-button-text text-button-text uppercase px-6 py-3 hover:bg-primary-fixed-dim hover:text-on-surface transition-colors whitespace-nowrap">
+                            Qoidalarni yuklab olish
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Structure -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 border-b-2 border-on-surface pb-6">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Tral Xizmati Narxlari</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Toshkent shahri va viloyatlar bo'ylab standart tariflar</p>
+</div>
+<div class="mt-4 md:mt-0 font-spec-label text-spec-label text-on-surface-variant bg-surface-container px-4 py-2">
+                        Narxlar QQS bilan ko'rsatilgan
+                    </div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead>
+<tr class="bg-surface-container text-on-surface font-spec-label text-spec-label uppercase tracking-wider">
+<th class="p-4 border border-outline-variant">Texnika turi / Og'irligi</th>
+<th class="p-4 border border-outline-variant">Toshkent sh. ichida</th>
+<th class="p-4 border border-outline-variant">Toshkent viloyati</th>
+<th class="p-4 border border-outline-variant">Viloyatlarga (1 km)</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md">
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<td class="p-4 border border-outline-variant font-medium">Mini texnika (10t gacha)</td>
+<td class="p-4 border border-outline-variant">800,000 UZS</td>
+<td class="p-4 border border-outline-variant">1,200,000 UZS</td>
+<td class="p-4 border border-outline-variant">15,000 UZS/km</td>
+</tr>
+<tr class="bg-surface-container hover:bg-surface-container-low transition-colors">
+<td class="p-4 border border-outline-variant font-medium">Standart (10t - 25t)</td>
+<td class="p-4 border border-outline-variant">1,500,000 UZS</td>
+<td class="p-4 border border-outline-variant">2,200,000 UZS</td>
+<td class="p-4 border border-outline-variant">25,000 UZS/km</td>
+</tr>
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<td class="p-4 border border-outline-variant font-medium">Og'ir texnika (25t - 40t)</td>
+<td class="p-4 border border-outline-variant">2,500,000 UZS</td>
+<td class="p-4 border border-outline-variant">3,500,000 UZS</td>
+<td class="p-4 border border-outline-variant">35,000 UZS/km</td>
+</tr>
+<tr class="bg-inverse-surface text-on-primary hover:bg-on-surface transition-colors">
+<td class="p-4 border border-outline-variant font-medium">Gabaritsiz (40t dan yuqori)</td>
+<td class="p-4 border border-outline-variant" colspan="3">Kelishuv asosida (Maxsus ruxsatnoma xarajatlari alohida hisoblanadi)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Contact Form Section -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container">
+<div class="max-w-5xl mx-auto flex flex-col md:flex-row gap-12">
+<div class="w-full md:w-1/2">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Logistika bo'yicha so'rov</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                        Texnikangizni qayerdan qayerga tashish kerakligini ma'lum qiling va biz sizga aniq narxni hisoblab beramiz.
+                    </p>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-[24px]">location_on</span>
+<div>
+<h4 class="font-spec-label text-spec-label text-on-surface uppercase mb-1">Bosh ofis</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Toshkent sh., Yangihayot tumani, Sanoat zonasi</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-[24px]">call</span>
+<div>
+<h4 class="font-spec-label text-spec-label text-on-surface uppercase mb-1">Aloqa markazi</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">+998 71 200-00-00<br/>+998 90 123-45-67 (Logistika bo'limi)</p>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full md:w-1/2 bg-surface-container-lowest p-8 border border-outline-variant hard-shadow">
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col">
+<label class="font-spec-label text-spec-label text-on-surface-variant mb-2 uppercase" for="from">Qayerdan (Yuklash)</label>
+<input class="bg-surface border border-outline-variant px-4 py-3 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors font-body-md" id="from" placeholder="Shahar, tuman" type="text"/>
+</div>
+<div class="flex flex-col">
+<label class="font-spec-label text-spec-label text-on-surface-variant mb-2 uppercase" for="to">Qayerga (Tushirish)</label>
+<input class="bg-surface border border-outline-variant px-4 py-3 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors font-body-md" id="to" placeholder="Shahar, tuman" type="text"/>
+</div>
+</div>
+<div class="flex flex-col">
+<label class="font-spec-label text-spec-label text-on-surface-variant mb-2 uppercase" for="equipment">Texnika turi va vazni</label>
+<input class="bg-surface border border-outline-variant px-4 py-3 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors font-body-md" id="equipment" placeholder="Masalan: CAT 349 Ekskavator, 48 tonna" type="text"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col">
+<label class="font-spec-label text-spec-label text-on-surface-variant mb-2 uppercase" for="date">Sana</label>
+<input class="bg-surface border border-outline-variant px-4 py-3 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors font-body-md" id="date" type="date"/>
+</div>
+<div class="flex flex-col">
+<label class="font-spec-label text-spec-label text-on-surface-variant mb-2 uppercase" for="phone">Telefon raqam</label>
+<input class="bg-surface border border-outline-variant px-4 py-3 text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors font-body-md" id="phone" placeholder="+998" type="tel"/>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-surface font-button-text text-button-text uppercase tracking-wide px-6 py-4 border border-on-surface hover:bg-primary-fixed-dim transition-colors font-bold mt-4" type="submit">
+                            Hisob-kitobni olish
+                        </button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-on-surface full-width py-12 border-t-4 border-primary flat w-full">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop w-full max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-1 flex flex-col gap-4">
+<span class="font-headline-sm text-headline-sm font-black text-primary-fixed">VOLVO RENT</span>
+<p class="font-body-md text-body-md text-surface-variant opacity-80 mt-2 text-sm max-w-xs">O'zbekistonda og'ir maxsus texnikalar ijarasi va professional logistika xizmatlari.</p>
+</div>
+<div class="col-span-1 flex flex-col gap-3">
+<span class="font-spec-label text-spec-label text-primary-fixed uppercase mb-2">Bo'limlar</span>
+<a class="font-body-md text-body-md text-surface-variant opacity-80 hover:text-primary-fixed-dim hover:underline transition-all" href="#">Texnikalar</a>
+<a class="font-body-md text-body-md text-primary-fixed font-bold" href="#">Logistika</a>
+<a class="font-body-md text-body-md text-surface-variant opacity-80 hover:text-primary-fixed-dim hover:underline transition-all" href="#">Biz haqimizda</a>
+</div>
+<div class="col-span-1 flex flex-col gap-3">
+<span class="font-spec-label text-spec-label text-primary-fixed uppercase mb-2">Mijozlar uchun</span>
+<a class="font-body-md text-body-md text-surface-variant opacity-80 hover:text-primary-fixed-dim hover:underline transition-all" href="#">Xavfsizlik texnikasi</a>
+<a class="font-body-md text-body-md text-surface-variant opacity-80 hover:text-primary-fixed-dim hover:underline transition-all" href="#">Ijara shartlari</a>
+<a class="font-body-md text-body-md text-surface-variant opacity-80 hover:text-primary-fixed-dim hover:underline transition-all" href="#">Servis markazlari</a>
+<a class="font-body-md text-body-md text-surface-variant opacity-80 hover:text-primary-fixed-dim hover:underline transition-all" href="#">Kontaktlar</a>
+</div>
+<div class="col-span-1 flex flex-col gap-3">
+<span class="font-spec-label text-spec-label text-primary-fixed uppercase mb-2">Ijtimoiy tarmoqlar</span>
+<div class="flex gap-4">
+<a class="text-surface-variant opacity-100 hover:opacity-80 transition-opacity" href="#"><span class="material-symbols-outlined text-[24px]">public</span></a>
+<a class="text-surface-variant opacity-100 hover:opacity-80 transition-opacity" href="#"><span class="material-symbols-outlined text-[24px]">share</span></a>
+</div>
+</div>
+</div>
+<div class="mt-12 pt-8 border-t border-surface-variant/30 px-margin-desktop max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<span class="font-spec-label text-spec-label text-surface-variant opacity-80">© 2024 VOLVO RENT UZBEKISTAN. Barcha huquqlar himoyalangan.</span>
+<div class="flex gap-4">
+<a class="font-spec-label text-spec-label text-surface-variant opacity-80 hover:text-primary-fixed-dim" href="#">Maxfiylik siyosati</a>
+</div>
+</div>
+</footer>
+</body></html>

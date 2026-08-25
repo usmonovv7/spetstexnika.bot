@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html lang="uz"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Volvo Rent - Texnikalar va Kalkulyator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#ffba35",
+                        "on-primary-container": "#6b4900",
+                        "inverse-on-surface": "#f1f1f1",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "primary": "#7e5700",
+                        "on-surface": "#1a1c1c",
+                        "surface-container-highest": "#e2e2e2",
+                        "surface-tint": "#7e5700",
+                        "surface": "#f9f9f9",
+                        "secondary": "#5f5e5e",
+                        "tertiary": "#5f5e5e",
+                        "on-secondary-fixed-variant": "#474746",
+                        "error-container": "#ffdad6",
+                        "background": "#f9f9f9",
+                        "tertiary-container": "#c4c2c2",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e8e8e8",
+                        "on-surface-variant": "#514532",
+                        "inverse-surface": "#2f3131",
+                        "on-primary-fixed-variant": "#5f4100",
+                        "tertiary-fixed": "#e4e2e1",
+                        "on-background": "#1a1c1c",
+                        "surface-container-low": "#f3f3f3",
+                        "on-secondary-container": "#636262",
+                        "primary-fixed": "#ffdeac",
+                        "surface-bright": "#f9f9f9",
+                        "surface-variant": "#e2e2e2",
+                        "outline": "#847560",
+                        "surface-dim": "#dadada",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#ffb400",
+                        "surface-container": "#eeeeee",
+                        "secondary-container": "#e2dfde",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "on-primary-fixed": "#281900",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "on-tertiary-container": "#505050",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#ffba35",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "outline-variant": "#d6c4ac",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "80px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "spec-label": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "button-text": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "spec-label": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "button-text": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest text-primary docked full-width top-0 border-b-2 border-primary sticky z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-full mx-auto">
+<!-- Logo -->
+<div class="flex items-center gap-2 cursor-pointer">
+<span class="text-headline-sm font-headline-sm font-black tracking-tighter text-on-surface uppercase">VOLVO RENT</span>
+</div>
+<!-- Navigation Links (Desktop) -->
+<nav class="hidden md:flex gap-8">
+<a class="text-primary border-b-4 border-primary pb-1 font-button-text text-button-text hover:bg-primary-fixed transition-colors" href="#">Texnikalar</a>
+<a class="text-on-surface-variant font-medium font-button-text text-button-text hover:bg-primary-fixed transition-colors hover:text-primary-fixed-dim" href="#">Logistika</a>
+<a class="text-on-surface-variant font-medium font-button-text text-button-text hover:bg-primary-fixed transition-colors hover:text-primary-fixed-dim" href="#">Biz haqimizda</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="hidden md:flex items-center justify-center p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">language</span>
+<span class="ml-1 font-button-text text-button-text font-medium">UZ</span>
+</button>
+<button class="hidden md:flex items-center justify-center p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">call</span>
+</button>
+<button class="bg-primary-container text-on-surface font-button-text text-button-text font-bold uppercase px-6 py-2 rounded-DEFAULT hover:bg-primary-fixed-dim transition-colors scale-95 active:scale-90 duration-150">
+                    Ijaraga olish
+                </button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin-desktop py-section-gap flex flex-col gap-16">
+<!-- Header Section -->
+<section class="flex flex-col gap-4">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">Ekskavatorlar Katalogi</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Loyiha ehtiyojlaringizga mos keladigan Volvo ekskavatorlarini tanlang va ijara narxini hisoblang.</p>
+</section>
+<!-- Equipment Grid -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Card 1: G'ildirakli -->
+<div class="bg-surface-container-lowest border border-surface-container-highest rounded-lg overflow-hidden flex flex-col hover:shadow-[0_4px_0_0_#7e5700] transition-shadow duration-200">
+<div class="h-[300px] w-full bg-surface-container relative">
+<img alt="Volvo EW160E" class="w-full h-full object-cover" data-alt="A detailed, high-resolution photo of a yellow Volvo wheeled excavator parked on a construction site. The machine is clean, modern, and rugged, with a large bucket resting on the gravel. Bright daylight illuminates the industrial setting, emphasizing the machine's power and premium build quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9KfVQt-ThXVO08EuMJnHNxvzWYBTZ8fCdP1B5FbH7ZP0w5RVhVF8MAPaSH8zf23BzYnsLnCpcT1QVi4QW77YDCl5u-uuRCjnVBP4pDG9QMXtCRfUrFxqaz7q7Fv9B5OzFVVVgyr_stWekHHg5Dtap30mFL6HsdTiy9EgAAuI6PJ5Qx7lEavY5J6OQCn5YWC4nd8WS_IFTmOr6b2F0r1v0K3DVuk34uQfF78km56W7tt-B2oF3tq3eMQ"/>
+<div class="absolute top-4 left-4 bg-primary-container text-on-surface font-spec-label text-spec-label px-3 py-1 rounded-sm uppercase font-bold">
+                        G'ildirakli
+                    </div>
+</div>
+<div class="p-6 flex flex-col gap-6 flex-grow">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Volvo EW160E</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Mobil va kuchli, shahar ichidagi loyihalar uchun ideal.</p>
+</div>
+<!-- Specs -->
+<div class="grid grid-cols-2 gap-4 pb-6 border-b border-surface-container-highest">
+<div>
+<span class="block font-spec-label text-spec-label text-on-surface-variant uppercase mb-1">Paqir hajmi</span>
+<span class="font-button-text text-button-text text-on-surface">0.8 m³</span>
+</div>
+<div>
+<span class="block font-spec-label text-spec-label text-on-surface-variant uppercase mb-1">Yoqilg'i baki</span>
+<span class="font-button-text text-button-text text-on-surface">250 L</span>
+</div>
+</div>
+<!-- Calculator Form -->
+<div class="flex flex-col gap-4 bg-surface p-4 rounded border border-surface-container-high">
+<h3 class="font-button-text text-button-text font-bold text-on-surface">Logistika va Narx</h3>
+<div class="flex flex-col gap-2">
+<label class="font-spec-label text-spec-label text-on-surface-variant">Obyektgacha bo'lgan masofa (km)</label>
+<input class="border border-outline-variant rounded p-2 focus:ring-2 focus:ring-primary-container focus:border-primary-container bg-surface-container-lowest font-body-md text-body-md" id="dist-1" oninput="calculateWheeled()" placeholder="Masofani kiriting" type="number"/>
+</div>
+<div class="hidden bg-primary-fixed border border-primary-container p-3 rounded flex items-start gap-3" id="warning-1">
+<span class="material-symbols-outlined text-on-primary-container mt-0.5">warning</span>
+<div class="flex flex-col gap-2">
+<p class="font-body-md text-body-md text-on-primary-container font-medium">Masofa 15 km dan ortiq! Texnikani yetkazish uchun treyler (trax) xizmati talab etiladi.</p>
+<img alt="Trailer" class="w-full h-32 object-cover rounded border border-on-primary-container/20" data-alt="A heavy-duty lowboy trailer carrying a large yellow construction excavator down a wide highway on a clear sunny day. The trailer is massive, displaying 'Oversize Load' signs, capturing the rugged, industrial reality of heavy equipment logistics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUSgd7S-Sq8q9BRnc3_1jq8qdZfkrxEk1A3QnZ70NfUwS_gi9YodDW_5QpDwi5WX4tg466B7lig38Pt34-sWnJucR7Z8to_7umIj2PKDYU9Fw42HBxXG3sBnfqZi6pV1J5to4zJeQtP1zQNpY2KKEEtQ0CQCDcABjg6Odfes2kwHAysfHIMFGsaFJ6IAYBAVDYrH2hmEAQaaKELgl6X8MW7s_8Oo6j-KnVsHuHvsVqRIry0gZur4Tjzw"/>
+</div>
+</div>
+<div class="flex justify-between items-center mt-4 pt-4 border-t border-surface-container-highest">
+<div class="flex gap-2">
+<span class="bg-surface-container-high text-on-surface px-2 py-1 rounded text-sm">Kunbay</span>
+<span class="bg-surface-container-high text-on-surface px-2 py-1 rounded text-sm">Soatbay</span>
+</div>
+<button class="bg-[#1a1c1c] text-[#ffffff] font-button-text text-button-text px-4 py-2 rounded uppercase font-bold hover:bg-secondary transition-colors">Hisoblash</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Gusenitsali -->
+<div class="bg-surface-container-lowest border border-surface-container-highest rounded-lg overflow-hidden flex flex-col hover:shadow-[0_4px_0_0_#7e5700] transition-shadow duration-200">
+<div class="h-[300px] w-full bg-surface-container relative">
+<img alt="Volvo EC220D" class="w-full h-full object-cover" data-alt="A powerful yellow Volvo crawler excavator working on rough, rocky terrain. Its heavy tracks dig into the dirt, and the long arm extends forward, ready to dig. The scene is lit by harsh sunlight, emphasizing the tough, industrial nature of heavy earthmoving." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA858WS6cC_zNBvhjmyMuFQ-rciPEB03adknycgvPhAVGgaFvin44yf9zI4ERw0b0YrqVmYxZjurVao9gUryNWjAvhj4hrenTjF7T3t__Ll2VFDuy8vFs2KUA6d0a4NKXIkAkA-EZteJZPfWdpnK0FeNWlMyLlsfA1SZ-8IX1ULY3PGRUoGDa3j0msRtuFd24khHtGwDVfhp14U-XcU5Crth5gWYG5YiO8n2uVuWyRk6JVrEEiS7Umi1Q"/>
+<div class="absolute top-4 left-4 bg-surface-container-lowest text-on-surface border border-outline font-spec-label text-spec-label px-3 py-1 rounded-sm uppercase font-bold">
+                        Gusenitsali
+                    </div>
+</div>
+<div class="p-6 flex flex-col gap-6 flex-grow">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Volvo EC220D</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Og'ir tuproq ishlari va barqarorlik uchun yuqori unumdorlik.</p>
+</div>
+<!-- Specs -->
+<div class="grid grid-cols-2 gap-4 pb-6 border-b border-surface-container-highest">
+<div>
+<span class="block font-spec-label text-spec-label text-on-surface-variant uppercase mb-1">Paqir hajmi</span>
+<span class="font-button-text text-button-text text-on-surface">1.2 m³</span>
+</div>
+<div>
+<span class="block font-spec-label text-spec-label text-on-surface-variant uppercase mb-1">Yoqilg'i baki</span>
+<span class="font-button-text text-button-text text-on-surface">320 L</span>
+</div>
+</div>
+<!-- Calculator Form -->
+<div class="flex flex-col gap-4 bg-surface p-4 rounded border border-surface-container-high">
+<h3 class="font-button-text text-button-text font-bold text-on-surface">Logistika va Narx</h3>
+<div class="flex flex-col gap-2">
+<label class="font-spec-label text-spec-label text-on-surface-variant">Obyektgacha bo'lgan masofa (km)</label>
+<input class="border border-outline-variant rounded p-2 focus:ring-2 focus:ring-primary-container focus:border-primary-container bg-surface-container-lowest font-body-md text-body-md" placeholder="Masofani kiriting" type="number"/>
+</div>
+<div class="bg-surface-container-high border border-outline-variant p-3 rounded flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5">local_shipping</span>
+<div class="flex flex-col gap-2 w-full">
+<p class="font-body-md text-body-md text-on-surface font-medium">Treyler xizmati majburiy.</p>
+<img alt="Trailer" class="w-full h-32 object-cover rounded border border-outline/20" data-alt="A heavy-duty lowboy trailer carrying a large yellow construction excavator down a wide highway on a clear sunny day. The trailer is massive, displaying 'Oversize Load' signs, capturing the rugged, industrial reality of heavy equipment logistics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUSgd7S-Sq8q9BRnc3_1jq8qdZfkrxEk1A3QnZ70NfUwS_gi9YodDW_5QpDwi5WX4tg466B7lig38Pt34-sWnJucR7Z8to_7umIj2PKDYU9Fw42HBxXG3sBnfqZi6pV1J5to4zJeQtP1zQNpY2KKEEtQ0CQCDcABjg6Odfes2kwHAysfHIMFGsaFJ6IAYBAVDYrH2hmEAQaaKELgl6X8MW7s_8Oo6j-KnVsHuHvsVqRIry0gZur4Tjzw"/>
+</div>
+</div>
+<div class="flex justify-between items-center mt-4 pt-4 border-t border-surface-container-highest">
+<div class="flex gap-2">
+<span class="bg-surface-container-high text-on-surface px-2 py-1 rounded text-sm">Kunbay</span>
+<span class="bg-surface-container-high text-on-surface px-2 py-1 rounded text-sm">Soatbay</span>
+</div>
+<button class="bg-[#1a1c1c] text-[#ffffff] font-button-text text-button-text px-4 py-2 rounded uppercase font-bold hover:bg-secondary transition-colors">Hisoblash</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Information -->
+<section class="bg-[#1a1c1c] text-[#ffffff] p-margin-mobile md:p-margin-desktop rounded-lg flex flex-col md:flex-row gap-8 items-center border border-primary/20">
+<div class="flex-1 flex flex-col gap-4">
+<h3 class="font-headline-sm text-headline-sm text-primary-fixed">Yoqilg'i Ta'minoti</h3>
+<p class="font-body-md text-body-md text-surface-variant opacity-90">
+                    Barcha texnikalar salarka (dizel) bilan ishlaydi. Ijara narxiga yoqilg'i kiritilmagan bo'lib, buyurtmachi obyektda texnikani o'z vaqtida yonilg'i bilan ta'minlashi shart. O'rtacha sarf modelga qarab soatiga 10-18 litrni tashkil etadi.
+                </p>
+<div class="mt-4">
+<a class="inline-block border border-primary-fixed text-primary-fixed font-button-text text-button-text px-6 py-3 rounded uppercase font-bold hover:bg-primary/20 transition-colors" href="#">To'liq shartlarni o'qish</a>
+</div>
+</div>
+<div class="flex-none">
+<span class="material-symbols-outlined text-[120px] text-primary/40" style="font-variation-settings: 'FILL' 1;">local_gas_station</span>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-on-surface text-primary-fixed full-width py-12 border-t-4 border-primary">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop w-full mx-auto max-w-[1440px]">
+<div class="flex flex-col gap-4">
+<span class="font-headline-sm text-headline-sm font-black uppercase text-primary-fixed">VOLVO RENT</span>
+<p class="font-body-md text-body-md text-surface-variant opacity-80 mt-4">
+                    © 2024 VOLVO RENT UZBEKISTAN. Barcha huquqlar himoyalangan.
+                </p>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="font-spec-label text-spec-label uppercase tracking-widest text-primary-fixed opacity-50 mb-2">Ma'lumot</h4>
+<a class="font-body-md text-body-md text-surface-variant opacity-80 hover:text-primary-fixed-dim underline transition-all" href="#">Xavfsizlik texnikasi</a>
+<a class="font-body-md text-body-md text-surface-variant opacity-80 hover:text-primary-fixed-dim underline transition-all" href="#">Ijara shartlari</a>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="font-spec-label text-spec-label uppercase tracking-widest text-primary-fixed opacity-50 mb-2">Kompaniya</h4>
+<a class="font-body-md text-body-md text-surface-variant opacity-80 hover:text-primary-fixed-dim underline transition-all" href="#">Servis markazlari</a>
+<a class="font-body-md text-body-md text-surface-variant opacity-80 hover:text-primary-fixed-dim underline transition-all" href="#">Kontaktlar</a>
+</div>
+<div class="flex flex-col gap-4 justify-end items-start md:items-end">
+<button class="bg-primary-container text-on-surface font-button-text text-button-text font-bold uppercase px-6 py-2 rounded-DEFAULT hover:bg-primary-fixed-dim transition-colors">
+                    Bog'lanish
+                </button>
+</div>
+</div>
+</footer>
+<script>
+        function calculateWheeled() {
+            const distInput = document.getElementById('dist-1');
+            const warningBox = document.getElementById('warning-1');
+            const dist = parseFloat(distInput.value);
+            
+            if (!isNaN(dist) && dist > 15) {
+                warningBox.classList.remove('hidden');
+            } else {
+                warningBox.classList.add('hidden');
+            }
+        }
+    </script>
+</body></html>

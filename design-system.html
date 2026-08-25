@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Design System - Industrial Pro (VOLVO RENT)</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="assets/css/custom.css"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed-dim": "#ffba35",
+                        "on-primary-container": "#6b4900",
+                        "primary": "#7e5700",
+                        "on-surface": "#1a1c1c",
+                        "surface": "#f9f9f9",
+                        "secondary": "#1a1a1a",
+                        "background": "#f9f9f9",
+                        "error": "#ba1a1a",
+                        "primary-container": "#ffb400",
+                        "surface-container": "#eeeeee",
+                        "surface-container-high": "#e8e8e8",
+                        "on-surface-variant": "#514532",
+                        "outline": "#847560",
+                        "outline-variant": "#d6c4ac"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter", "sans-serif"],
+                        "spec-label": ["JetBrains Mono", "monospace"],
+                        "headline-lg": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased p-6 md:p-12 space-y-12 max-w-7xl mx-auto">
+
+    <!-- Header -->
+    <header class="border-b border-outline-variant pb-6 flex justify-between items-center">
+        <div>
+            <span class="font-mono-spec text-primary text-xs font-bold uppercase tracking-widest block mb-1">Stitch MCP Design System</span>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-on-surface uppercase">Industrial Pro Design System</h1>
+            <p class="text-on-surface-variant text-sm mt-1">Volvo Excavator Rental Platform Visual Language & Component Library</p>
+        </div>
+        <a href="index.html" class="bg-[#1a1a1a] text-white px-4 py-2 rounded text-xs font-bold font-mono-spec uppercase hover:bg-primary">
+            ← Platformaga qaytish
+        </a>
+    </header>
+
+    <!-- Color Palette -->
+    <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-on-surface uppercase border-b border-outline-variant pb-2">1. Color Palette (Material You 3 & Volvo Palette)</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4 font-mono-spec text-xs">
+            <div class="p-4 rounded bg-[#ffb400] text-[#1a1a1a] font-bold border border-black/20">
+                Primary Container<br>#FFB400 (Volvo Yellow)
+            </div>
+            <div class="p-4 rounded bg-[#7e5700] text-white font-bold">
+                Primary<br>#7E5700
+            </div>
+            <div class="p-4 rounded bg-[#1a1a1a] text-white font-bold">
+                Secondary / Charcoal<br>#1A1A1A
+            </div>
+            <div class="p-4 rounded bg-[#f9f9f9] text-[#1a1a1a] font-bold border border-outline-variant">
+                Surface / Background<br>#F9F9F9
+            </div>
+            <div class="p-4 rounded bg-[#e8e8e8] text-[#1a1a1a] font-bold border border-outline-variant">
+                Surface Container<br>#E8E8E8
+            </div>
+            <div class="p-4 rounded bg-[#ba1a1a] text-white font-bold">
+                Error / Warning<br>#BA1A1A
+            </div>
+        </div>
+    </section>
+
+    <!-- Typography -->
+    <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-on-surface uppercase border-b border-outline-variant pb-2">2. Typography System</h2>
+        <div class="space-y-4 bg-surface-container-lowest p-6 rounded border border-outline-variant">
+            <div>
+                <span class="text-xs font-mono-spec text-primary block">Inter (800 / Extrabold) - Headline LG</span>
+                <h1 class="text-4xl font-extrabold uppercase text-on-surface">PROFESSIONAL VOLVO EKSKAVATORLARI</h1>
+            </div>
+            <div>
+                <span class="text-xs font-mono-spec text-primary block">Inter (700 / Bold) - Headline MD</span>
+                <h2 class="text-2xl font-bold text-on-surface">Tezkor Hisob-Kitob va Logistika Smetasi</h2>
+            </div>
+            <div>
+                <span class="text-xs font-mono-spec text-primary block">JetBrains Mono (500-700 / Medium-Bold) - Technical Data Sheet</span>
+                <p class="font-mono-spec text-sm text-on-surface font-bold">
+                    VOLVO EC210 | VAZNI: 21 TONNA | PAQIR: 1.10 m³ | QUVVAT: 165 HP | SMETA: 3,600,000 UZS
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- UI Components -->
+    <section class="space-y-4">
+        <h2 class="text-2xl font-bold text-on-surface uppercase border-b border-outline-variant pb-2">3. Button & Interactive Components</h2>
+        <div class="flex flex-wrap gap-4 items-center bg-surface-container-lowest p-6 rounded border border-outline-variant">
+            <button class="bg-primary-container text-[#1a1a1a] font-bold uppercase px-6 py-3 rounded hover:bg-primary-fixed-dim hard-shadow-dark text-xs">
+                Primary Button (#FFB400)
+            </button>
+            <button class="bg-[#1a1a1a] text-white font-bold uppercase px-6 py-3 rounded hover:bg-primary text-xs">
+                Secondary Dark (#1A1A1A)
+            </button>
+            <button class="bg-transparent border-2 border-primary-container text-on-surface font-bold uppercase px-6 py-3 rounded hover:bg-primary-container text-xs">
+                Outline Accent
+            </button>
+            <span class="industrial-hazard-stripe px-4 py-2 text-white font-bold text-xs uppercase font-mono-spec rounded">
+                Hazard Stripe
+            </span>
+        </div>
+    </section>
+
+</body>
+</html>
